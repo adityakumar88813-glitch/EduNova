@@ -31,6 +31,7 @@ exports.createSubSection = async (req, res) => {
       videoUrl: uploadDetails.secure_url,
     });
 
+    
     // update section (add subsection)
     const updatedSection = await Section.findByIdAndUpdate(
       sectionId,

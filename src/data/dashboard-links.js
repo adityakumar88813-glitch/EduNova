@@ -34,6 +34,15 @@ export const sidebarLinks = [
     type: ACCOUNT_TYPE.STUDENT,
     icon: "VscMortarBoard",
   },
+
+  {
+    id: 7,
+    name: "AI Study Zone",
+    path: "/dashboard/ai-study-zone",
+    type: ACCOUNT_TYPE.STUDENT,
+    icon: "VscLightbulb",
+  },
+
   {
     id: 6,
     name: "Your Cart",

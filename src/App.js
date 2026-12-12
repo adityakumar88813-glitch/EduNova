@@ -29,7 +29,7 @@ import CourseDetails from "./pages/CourseDetails";
 import ViewCourse from "./pages/ViewCourse";
 import VideoDetails from "./components/core/ViewCourse/VideoDetails";
 import Instructor from "./components/core/Dashboard/InstructorDashboard/instructor";
-
+import DoubtSolver from "./pages/AIStudyZone/DoubtSolver";
 function App() {
 
   const dispatch = useDispatch();
@@ -110,12 +110,13 @@ function App() {
         
 
         {
-          user?.accountType === ACCOUNT_TYPE.STUDENT && (
-            <>
-            <Route path="dashboard/cart" element={<Cart />} />
-            <Route path="dashboard/enrolled-courses" element={<EnrolledCourses />} />
-            </>
-          )
+         user?.accountType === ACCOUNT_TYPE.STUDENT && (
+    <>
+        <Route path="dashboard/cart" element={<Cart />} />
+        <Route path="dashboard/enrolled-courses" element={<EnrolledCourses />} />
+        <Route path="dashboard/ai-study-zone" element={<DoubtSolver />} />
+    </>
+)
         }
 
         {

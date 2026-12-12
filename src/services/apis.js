@@ -72,3 +72,8 @@ export const settingsEndpoints = {
   CHANGE_PASSWORD_API: BASE_URL + "/auth/changepassword",
   DELETE_PROFILE_API: BASE_URL + "/profile/deleteProfile",
 }
+
+// AI STUDY ZONE ENDPOINTS
+export const aiEndpoints = {
+    AI_ASK_API: BASE_URL + "/ai/ask",
+};

@@ -2,7 +2,7 @@ const RatingAndReview = require("../models/RatingAndReview");
 const Course = require("../models/Course");
 const mongoose = require("mongoose");
 
-// ======================================================
+
 // CREATE RATING
 // ======================================================
 exports.createRating = async (req, res) => {
@@ -141,7 +141,7 @@ exports.getAverageRating = async (req, res) => {
 // ======================================================
 exports.getAllRating = async (req, res) => {
   try {
-    console.log("🔥 GET REVIEWS API CALLED");
+    console.log(" GET REVIEWS API CALLED");
 
     const allReviews = await RatingAndReview.find({})
       .populate({
@@ -154,7 +154,7 @@ exports.getAllRating = async (req, res) => {
       })
       .sort({ createdAt: -1 });
 
-    console.log("🔥 REVIEWS FROM DB:", allReviews);
+    console.log(" REVIEWS FROM DB:", allReviews);
 
     return res.status(200).json({
       success: true,
@@ -162,7 +162,7 @@ exports.getAllRating = async (req, res) => {
       data: allReviews,
     });
   } catch (error) {
-    console.log("🔥 GET ALL RATING ERROR:", error);
+    console.log(" GET ALL RATING ERROR:", error);
 
     return res.status(500).json({
       success: false,

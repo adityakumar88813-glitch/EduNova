@@ -1,9 +1,7 @@
 const Category = require("../models/Category");
 
-// =====================================================
-// CREATE CATEGORY
-// =====================================================
 
+// CREATE CATEGORY
 exports.createCategory = async (req, res) => {
   try {
     const { name, description } = req.body;

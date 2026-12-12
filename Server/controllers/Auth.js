@@ -9,10 +9,9 @@ const Profile = require("../models/Profile");
 require("dotenv").config();
 const emailTemplate = require("../mail/emailVerificationTemplate");
 
-// =====================================================
-// SIGNUP CONTROLLER
-// =====================================================
 
+
+// SIGNUP CONTROLLER
 exports.signup = async (req, res) => {
 	try {
 		// Get data from request body
@@ -129,10 +128,10 @@ exports.signup = async (req, res) => {
 	}
 };
 
-// =====================================================
-// LOGIN CONTROLLER
-// =====================================================
 
+
+
+// LOGIN CONTROLLER
 exports.login = async (req, res) => {
 	try {
 		// Get email and password
@@ -217,10 +216,8 @@ exports.login = async (req, res) => {
 	}
 };
 
-// =====================================================
-// SEND OTP
-// =====================================================
 
+// SEND OTP
 exports.sendotp = async (req, res) => {
 	try {
 		const { email } = req.body;
@@ -282,17 +279,14 @@ exports.sendotp = async (req, res) => {
 	}
 };
 
-// =====================================================
-// CHANGE PASSWORD
-// =====================================================
 
+
+// CHANGE PASSWORD
 exports.changePassword = async (req, res) => {
 	try {
 
-		// -------------------------------------------------
+		
 		// 1. Get logged-in user
-		// -------------------------------------------------
-
 		const userDetails = await User.findById(req.user.id);
 
 		if (!userDetails) {
@@ -302,20 +296,16 @@ exports.changePassword = async (req, res) => {
 			});
 		}
 
-		// -------------------------------------------------
+		
 		// 2. Get password data
-		// -------------------------------------------------
-
 		const {
 			oldPassword,
 			newPassword,
 			confirmNewPassword,
 		} = req.body;
 
-		// -------------------------------------------------
+		
 		// 3. Validate fields
-		// -------------------------------------------------
-
 		if (
 			!oldPassword ||
 			!newPassword ||
@@ -327,10 +317,8 @@ exports.changePassword = async (req, res) => {
 			});
 		}
 
-		// -------------------------------------------------
+		
 		// 4. Check old password
-		// -------------------------------------------------
-
 		const isPasswordMatch = await bcrypt.compare(
 			oldPassword,
 			userDetails.password
@@ -346,7 +334,6 @@ exports.changePassword = async (req, res) => {
 		// -------------------------------------------------
 		// 5. Check new password confirmation
 		// -------------------------------------------------
-
 		if (newPassword !== confirmNewPassword) {
 			return res.status(400).json({
 				success: false,
