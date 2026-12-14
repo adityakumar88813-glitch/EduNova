@@ -35,12 +35,24 @@ app.use(
     })
 );
 
-app.use(
-    fileUpload({
-        useTempFiles: true,
-        tempFileDir: "/tmp",
-    })
-);
+
+const uploadMiddleware = fileUpload({
+    useTempFiles: true,
+    tempFileDir: "/tmp",
+});
+
+app.use((req, res, next) => {
+    // Let Multer handle AI PDF uploads
+    if (
+        req.method === "POST" &&
+        req.path === "/api/v1/ai/generate-notes"
+    ) {
+        return next();
+    }
+
+    return uploadMiddleware(req, res, next);
+});
+
 
 // Cloudinary connection
 cloudinaryConnect();

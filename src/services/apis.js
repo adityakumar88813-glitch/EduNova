@@ -76,4 +76,7 @@ export const settingsEndpoints = {
 // AI STUDY ZONE ENDPOINTS
 export const aiEndpoints = {
     AI_ASK_API: BASE_URL + "/ai/ask",
+    PDF_NOTES_API: BASE_URL + "/ai/generate-notes",
+     GENERATE_QUIZ_API: BASE_URL + "/ai/generate-quiz",
+     STUDY_PLAN_API: BASE_URL + "/ai/generate-study-plan",
 };

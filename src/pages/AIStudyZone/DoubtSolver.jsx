@@ -1,14 +1,17 @@
 
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { aiEndpoints } from "../../services/apis";
+
 
 const DoubtSolver = () => {
     const [question, setQuestion] = useState("");
     const [messages, setMessages] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const token = useSelector((state) => state.auth.token);
 
     const handleAskAI = async (e) => {
         if (e) e.preventDefault();
@@ -35,6 +38,7 @@ const DoubtSolver = () => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify({
                     question: currentQuestion,
