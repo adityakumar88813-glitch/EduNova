@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react"
 import { MdClose } from "react-icons/md"
 import { FiTag, FiPlus } from "react-icons/fi"
@@ -58,18 +59,19 @@ export default function ChipInput({
 
   return (
     <div className="w-full space-y-3">
+
       {/* Label */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <label
           htmlFor={name}
-          className="text-sm font-medium text-richblack-5"
+          className="text-sm font-medium text-[#E8DCD2]"
         >
           {label}
-          <sup className="ml-1 text-pink-200">*</sup>
+          <sup className="ml-1 text-[#F47721]">*</sup>
         </label>
 
         {chips.length > 0 && (
-          <span className="text-xs text-richblack-400">
+          <span className="rounded-lg bg-[#29231F] px-2.5 py-1 text-xs text-[#FF9A52]">
             {chips.length} {chips.length === 1 ? "tag" : "tags"}
           </span>
         )}
@@ -79,12 +81,12 @@ export default function ChipInput({
       <div
         className={`
           min-h-[130px] w-full rounded-2xl
-          border bg-richblack-800
-          p-3 transition-all duration-300
+          border bg-[#29231F]
+          p-3 transition-all duration-200
           ${
             errors[name]
-              ? "border-pink-300/60"
-              : "border-richblack-600 focus-within:border-yellow-50/50 focus-within:shadow-[0_0_25px_rgba(255,214,10,0.06)]"
+              ? "border-red-400/70"
+              : "border-[#51463E] focus-within:border-[#F47721] focus-within:ring-2 focus-within:ring-[#F47721]/10"
           }
         `}
       >
@@ -93,24 +95,10 @@ export default function ChipInput({
           {chips.map((chip, index) => (
             <div
               key={`${chip}-${index}`}
-              className="
-                group flex max-w-full
-                items-center gap-1.5
-                rounded-full
-                border border-yellow-50/20
-                bg-yellow-50/10
-                px-3 py-1.5
-                text-xs font-medium
-                text-yellow-50
-                transition-all duration-200
-                hover:border-yellow-50/40
-                hover:bg-yellow-50/15
-              "
+              className="group flex max-w-full items-center gap-1.5 rounded-full border border-[#F47721]/30 bg-[#F47721]/10 px-3 py-1.5 text-xs font-medium text-[#FF9A52] transition-all duration-200 hover:border-[#F47721]/60 hover:bg-[#F47721]/15"
             >
-              {/* Tag Icon */}
               <FiTag className="shrink-0 text-[12px]" />
 
-              {/* Chip Text */}
               <span className="max-w-[200px] truncate sm:max-w-[300px]">
                 {chip}
               </span>
@@ -120,16 +108,7 @@ export default function ChipInput({
                 type="button"
                 onClick={() => handleDeleteChip(index)}
                 aria-label={`Remove ${chip}`}
-                className="
-                  ml-0.5 flex h-5 w-5
-                  items-center justify-center
-                  rounded-full
-                  text-yellow-50/70
-                  transition-all duration-200
-                  hover:bg-pink-200/15
-                  hover:text-pink-200
-                  focus:outline-none
-                "
+                className="ml-0.5 flex h-5 w-5 items-center justify-center rounded-full text-[#FF9A52]/70 transition-all duration-200 hover:bg-red-400/15 hover:text-red-400 focus:outline-none"
               >
                 <MdClose className="text-sm" />
               </button>
@@ -139,7 +118,7 @@ export default function ChipInput({
 
         {/* Input Area */}
         <div className="mt-3 flex items-center gap-2">
-          <FiPlus className="ml-1 shrink-0 text-lg text-richblack-400" />
+          <FiPlus className="ml-1 shrink-0 text-lg text-[#F47721]" />
 
           <input
             id={name}
@@ -151,30 +130,22 @@ export default function ChipInput({
                 : placeholder || "Enter a tag..."
             }
             onKeyDown={handleKeyDown}
-            className="
-              min-w-0 flex-1
-              bg-transparent
-              py-2
-              text-sm
-              text-richblack-5
-              outline-none
-              placeholder:text-richblack-500
-            "
+            className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#FFF7F0] outline-none placeholder:text-[#8F8176]"
           />
         </div>
       </div>
 
       {/* Helper Text */}
       {!errors[name] && (
-        <div className="flex flex-wrap items-center gap-2 px-1 text-xs text-richblack-400">
-          <span className="rounded-md bg-richblack-800 px-2 py-1">
-            Press <span className="text-richblack-200">Enter</span>
+        <div className="flex flex-wrap items-center gap-2 px-1 text-xs text-[#B9A99C]">
+          <span className="rounded-md bg-[#352D27] px-2 py-1">
+            Press <span className="font-semibold text-[#FF9A52]">Enter</span>
           </span>
 
           <span>or</span>
 
-          <span className="rounded-md bg-richblack-800 px-2 py-1">
-            press <span className="text-richblack-200">,</span>
+          <span className="rounded-md bg-[#352D27] px-2 py-1">
+            press <span className="font-semibold text-[#FF9A52]">,</span>
           </span>
 
           <span>to add a tag</span>
@@ -183,8 +154,8 @@ export default function ChipInput({
 
       {/* Error */}
       {errors[name] && (
-        <div className="flex items-center gap-2 px-1 text-xs text-pink-200">
-          <span className="h-1 w-1 rounded-full bg-pink-200" />
+        <div className="flex items-center gap-2 px-1 text-xs text-red-400">
+          <span className="h-1 w-1 rounded-full bg-red-400" />
           <span>{label} is required</span>
         </div>
       )}

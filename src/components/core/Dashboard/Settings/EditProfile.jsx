@@ -1,3 +1,4 @@
+
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -50,22 +51,36 @@ export default function EditProfile() {
     }
   };
 
+  const inputClasses = (hasError) =>
+    `w-full rounded-2xl border bg-[#29231F] py-3 text-sm text-[#FFF7F0] outline-none transition-colors duration-200 placeholder:text-[#8F8176] ${
+      hasError
+        ? "border-red-500 focus:border-red-500"
+        : "border-[#51463E] focus:border-[#F47721]"
+    }`;
+
+  const labelClasses =
+    "mb-2 block text-sm font-medium text-[#E8DCD2]";
+
+  const iconClasses =
+    "absolute left-4 top-1/2 -translate-y-1/2 text-[#B9A99C]";
+
+  const errorClasses = "mt-1.5 text-xs text-red-400";
+
   return (
     <div className="mx-auto w-full max-w-[950px] px-4 pb-12">
-
-      {/* ================= HEADER ================= */}
+      {/* Header */}
       <div className="mb-8">
         <div className="mb-3 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-yellow-50 text-richblack-900">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#EEDFD2] bg-[#F9EBDD] text-[#C45D1B]">
             <FiUser size={22} />
           </div>
 
           <div>
-            <h1 className="text-3xl font-semibold text-richblack-5">
+            <h1 className="text-2xl font-semibold text-[#29231F] sm:text-3xl">
               Edit Profile
             </h1>
 
-            <p className="mt-1 text-sm text-richblack-300">
+            <p className="mt-1 text-sm text-[#756B63]">
               Update your personal information and profile details
             </p>
           </div>
@@ -73,21 +88,23 @@ export default function EditProfile() {
       </div>
 
       <form onSubmit={handleSubmit(submitProfileForm)}>
-
-        {/* ================= PROFILE CARD ================= */}
-        <div className="overflow-hidden rounded-2xl border border-richblack-700 bg-richblack-800 shadow-lg">
+        {/* Profile Card */}
+        <div className="w-full overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27] shadow-lg">
+          <div className="h-1.5 w-full bg-[#F47721]" />
 
           {/* Card Header */}
-          <div className="border-b border-richblack-700 px-6 py-5 md:px-8">
+          <div className="border-b border-[#51463E] px-5 py-5 sm:px-6 md:px-8">
             <div className="flex items-center gap-3">
-              <FiEdit3 className="text-yellow-50" size={21} />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#29231F]">
+                <FiEdit3 className="text-[#FF9A52]" size={20} />
+              </div>
 
               <div>
-                <h2 className="text-lg font-semibold text-richblack-5">
+                <h2 className="text-lg font-semibold text-[#FFF7F0]">
                   Personal Information
                 </h2>
 
-                <p className="text-xs text-richblack-300">
+                <p className="text-xs text-[#B9A99C]">
                   Keep your profile information up to date
                 </p>
               </div>
@@ -95,37 +112,25 @@ export default function EditProfile() {
           </div>
 
           {/* Card Body */}
-          <div className="space-y-7 p-6 md:p-8">
-
-            {/* ================= NAME ================= */}
+          <div className="space-y-7 p-5 sm:p-6 md:p-8">
+            {/* Name */}
             <div className="grid gap-5 md:grid-cols-2">
-
               {/* First Name */}
-              <div>
-                <label
-                  htmlFor="firstName"
-                  className="mb-2 block text-sm font-medium text-richblack-5"
-                >
+              <div className="min-w-0">
+                <label htmlFor="firstName" className={labelClasses}>
                   First Name
-                  <span className="ml-1 text-pink-200">*</span>
+                  <span className="ml-1 text-[#FF9A52]">*</span>
                 </label>
 
                 <div className="relative">
-                  <FiUser
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-richblack-400"
-                    size={18}
-                  />
+                  <FiUser className={iconClasses} size={18} />
 
                   <input
                     id="firstName"
                     type="text"
                     placeholder="Enter first name"
                     defaultValue={user?.firstName || ""}
-                    className={`w-full rounded-lg border bg-richblack-700 py-3 pl-11 pr-4 text-sm text-richblack-5 outline-none transition-all placeholder:text-richblack-400 ${
-                      errors.firstName
-                        ? "border-pink-500"
-                        : "border-richblack-600 focus:border-yellow-50"
-                    }`}
+                    className={`${inputClasses(!!errors.firstName)} pl-11 pr-4`}
                     {...register("firstName", {
                       required: "First name is required",
                     })}
@@ -133,38 +138,28 @@ export default function EditProfile() {
                 </div>
 
                 {errors.firstName && (
-                  <p className="mt-1.5 text-xs text-pink-200">
+                  <p className={errorClasses}>
                     {errors.firstName.message}
                   </p>
                 )}
               </div>
 
               {/* Last Name */}
-              <div>
-                <label
-                  htmlFor="lastName"
-                  className="mb-2 block text-sm font-medium text-richblack-5"
-                >
+              <div className="min-w-0">
+                <label htmlFor="lastName" className={labelClasses}>
                   Last Name
-                  <span className="ml-1 text-pink-200">*</span>
+                  <span className="ml-1 text-[#FF9A52]">*</span>
                 </label>
 
                 <div className="relative">
-                  <FiUser
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-richblack-400"
-                    size={18}
-                  />
+                  <FiUser className={iconClasses} size={18} />
 
                   <input
                     id="lastName"
                     type="text"
                     placeholder="Enter last name"
                     defaultValue={user?.lastName || ""}
-                    className={`w-full rounded-lg border bg-richblack-700 py-3 pl-11 pr-4 text-sm text-richblack-5 outline-none transition-all placeholder:text-richblack-400 ${
-                      errors.lastName
-                        ? "border-pink-500"
-                        : "border-richblack-600 focus:border-yellow-50"
-                    }`}
+                    className={`${inputClasses(!!errors.lastName)} pl-11 pr-4`}
                     {...register("lastName", {
                       required: "Last name is required",
                     })}
@@ -172,31 +167,24 @@ export default function EditProfile() {
                 </div>
 
                 {errors.lastName && (
-                  <p className="mt-1.5 text-xs text-pink-200">
+                  <p className={errorClasses}>
                     {errors.lastName.message}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* ================= DOB + GENDER ================= */}
+            {/* DOB + Gender */}
             <div className="grid gap-5 md:grid-cols-2">
-
               {/* Date of Birth */}
-              <div>
-                <label
-                  htmlFor="dateOfBirth"
-                  className="mb-2 block text-sm font-medium text-richblack-5"
-                >
+              <div className="min-w-0">
+                <label htmlFor="dateOfBirth" className={labelClasses}>
                   Date of Birth
-                  <span className="ml-1 text-pink-200">*</span>
+                  <span className="ml-1 text-[#FF9A52]">*</span>
                 </label>
 
                 <div className="relative">
-                  <FiCalendar
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-richblack-400"
-                    size={18}
-                  />
+                  <FiCalendar className={iconClasses} size={18} />
 
                   <input
                     id="dateOfBirth"
@@ -204,11 +192,7 @@ export default function EditProfile() {
                     defaultValue={formatDate(
                       user?.additionalDetails?.dateOfBirth
                     )}
-                    className={`w-full rounded-lg border bg-richblack-700 py-3 pl-11 pr-4 text-sm text-richblack-5 outline-none transition-all ${
-                      errors.dateOfBirth
-                        ? "border-pink-500"
-                        : "border-richblack-600 focus:border-yellow-50"
-                    }`}
+                    className={`${inputClasses(!!errors.dateOfBirth)} pl-11 pr-4 [color-scheme:dark]`}
                     {...register("dateOfBirth", {
                       required: "Date of birth is required",
                       validate: (value) =>
@@ -219,20 +203,17 @@ export default function EditProfile() {
                 </div>
 
                 {errors.dateOfBirth && (
-                  <p className="mt-1.5 text-xs text-pink-200">
+                  <p className={errorClasses}>
                     {errors.dateOfBirth.message}
                   </p>
                 )}
               </div>
 
               {/* Gender */}
-              <div>
-                <label
-                  htmlFor="gender"
-                  className="mb-2 block text-sm font-medium text-richblack-5"
-                >
+              <div className="min-w-0">
+                <label htmlFor="gender" className={labelClasses}>
                   Gender
-                  <span className="ml-1 text-pink-200">*</span>
+                  <span className="ml-1 text-[#FF9A52]">*</span>
                 </label>
 
                 <select
@@ -240,48 +221,41 @@ export default function EditProfile() {
                   defaultValue={
                     user?.additionalDetails?.gender || "Prefer not to say"
                   }
-                  className={`w-full rounded-lg border bg-richblack-700 px-4 py-3 text-sm text-richblack-5 outline-none transition-all ${
-                    errors.gender
-                      ? "border-pink-500"
-                      : "border-richblack-600 focus:border-yellow-50"
-                  }`}
+                  className={`${inputClasses(!!errors.gender)} px-4`}
                   {...register("gender", {
                     required: "Please select your gender",
                   })}
                 >
                   {genders.map((gender) => (
-                    <option key={gender} value={gender}>
+                    <option
+                      key={gender}
+                      value={gender}
+                      className="bg-[#29231F] text-[#FFF7F0]"
+                    >
                       {gender}
                     </option>
                   ))}
                 </select>
 
                 {errors.gender && (
-                  <p className="mt-1.5 text-xs text-pink-200">
+                  <p className={errorClasses}>
                     {errors.gender.message}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* ================= CONTACT + ABOUT ================= */}
+            {/* Contact + About */}
             <div className="grid gap-5 md:grid-cols-2">
-
               {/* Contact Number */}
-              <div>
-                <label
-                  htmlFor="contactNumber"
-                  className="mb-2 block text-sm font-medium text-richblack-5"
-                >
+              <div className="min-w-0">
+                <label htmlFor="contactNumber" className={labelClasses}>
                   Contact Number
-                  <span className="ml-1 text-pink-200">*</span>
+                  <span className="ml-1 text-[#FF9A52]">*</span>
                 </label>
 
                 <div className="relative">
-                  <FiPhone
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-richblack-400"
-                    size={18}
-                  />
+                  <FiPhone className={iconClasses} size={18} />
 
                   <input
                     id="contactNumber"
@@ -290,11 +264,7 @@ export default function EditProfile() {
                     defaultValue={
                       user?.additionalDetails?.contactNumber || ""
                     }
-                    className={`w-full rounded-lg border bg-richblack-700 py-3 pl-11 pr-4 text-sm text-richblack-5 outline-none transition-all placeholder:text-richblack-400 ${
-                      errors.contactNumber
-                        ? "border-pink-500"
-                        : "border-richblack-600 focus:border-yellow-50"
-                    }`}
+                    className={`${inputClasses(!!errors.contactNumber)} pl-11 pr-4`}
                     {...register("contactNumber", {
                       required: "Contact number is required",
                       minLength: {
@@ -310,20 +280,17 @@ export default function EditProfile() {
                 </div>
 
                 {errors.contactNumber && (
-                  <p className="mt-1.5 text-xs text-pink-200">
+                  <p className={errorClasses}>
                     {errors.contactNumber.message}
                   </p>
                 )}
               </div>
 
               {/* About */}
-              <div>
-                <label
-                  htmlFor="about"
-                  className="mb-2 block text-sm font-medium text-richblack-5"
-                >
+              <div className="min-w-0">
+                <label htmlFor="about" className={labelClasses}>
                   About
-                  <span className="ml-1 text-pink-200">*</span>
+                  <span className="ml-1 text-[#FF9A52]">*</span>
                 </label>
 
                 <textarea
@@ -331,18 +298,14 @@ export default function EditProfile() {
                   rows={1}
                   placeholder="Tell us something about yourself"
                   defaultValue={user?.additionalDetails?.about || ""}
-                  className={`w-full resize-none rounded-lg border bg-richblack-700 px-4 py-3 text-sm text-richblack-5 outline-none transition-all placeholder:text-richblack-400 ${
-                    errors.about
-                      ? "border-pink-500"
-                      : "border-richblack-600 focus:border-yellow-50"
-                  }`}
+                  className={`${inputClasses(!!errors.about)} resize-none px-4`}
                   {...register("about", {
                     required: "About is required",
                   })}
                 />
 
                 {errors.about && (
-                  <p className="mt-1.5 text-xs text-pink-200">
+                  <p className={errorClasses}>
                     {errors.about.message}
                   </p>
                 )}
@@ -351,13 +314,12 @@ export default function EditProfile() {
           </div>
         </div>
 
-        {/* ================= BUTTONS ================= */}
+        {/* Buttons */}
         <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-
           <button
             type="button"
             onClick={() => navigate("/dashboard/my-profile")}
-            className="flex items-center justify-center gap-2 rounded-lg bg-richblack-700 px-6 py-3 text-sm font-semibold text-richblack-5 transition-all hover:bg-richblack-600"
+            className="flex items-center justify-center gap-2 rounded-2xl border border-[#E8D8CB] bg-white px-6 py-3 text-sm font-semibold text-[#756B63] transition-colors duration-200 hover:bg-[#F9EBDD]"
           >
             <FiX size={18} />
             Cancel
@@ -365,12 +327,11 @@ export default function EditProfile() {
 
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-lg bg-yellow-50 px-6 py-3 text-sm font-semibold text-richblack-900 transition-all hover:bg-yellow-100 active:scale-95"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-[#F47721] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#E56513] active:scale-[0.98]"
           >
             <FiSave size={18} />
             Save Changes
           </button>
-
         </div>
       </form>
     </div>

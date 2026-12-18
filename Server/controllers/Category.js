@@ -6,26 +6,42 @@ exports.createCategory = async (req, res) => {
   try {
     const { name, description } = req.body;
 
-    if (!name) {
+    const categoryName = name?.trim();
+
+    if (!categoryName) {
       return res.status(400).json({
         success: false,
         message: "Category name is required",
       });
     }
 
+    // Prevent duplicate categories
+    const existingCategory = await Category.findOne({
+      Name: {
+        $regex: `^${categoryName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
+        $options: "i",
+      },
+    });
+
+    if (existingCategory) {
+      return res.status(409).json({
+        success: false,
+        message: "This category already exists",
+      });
+    }
+
     const categoryDetails = await Category.create({
-      Name: name,
-      description: description || "",
+      Name: categoryName,
+      description: description?.trim() || "",
       course: [],
     });
 
-    console.log("CATEGORY CREATED:", categoryDetails);
-
-    return res.status(200).json({
+    return res.status(201).json({
       success: true,
       message: "Category created successfully",
       data: categoryDetails,
     });
+
   } catch (error) {
     console.error("CREATE CATEGORY ERROR:", error);
 

@@ -1,3 +1,4 @@
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { HiUsers } from "react-icons/hi";
@@ -11,7 +12,7 @@ const CourseCard = ({ cardData, currentCard, setCurrentCard }) => {
   const handleClick = () => {
     setCurrentCard(cardData.heading);
 
-    // Agar courseId available hai
+    // Navigate if courseId is available
     if (cardData?._id) {
       navigate(`/courses/${cardData._id}`);
     }
@@ -20,35 +21,52 @@ const CourseCard = ({ cardData, currentCard, setCurrentCard }) => {
   return (
     <div
       onClick={handleClick}
-      className={`w-[360px] h-[300px] cursor-pointer transition-all duration-300
-      ${
-        isActive
-          ? "bg-white shadow-[12px_12px_0px] shadow-yellow-300"
-          : "bg-richblack-800"
-      }`}
+      className={`
+        group h-[300px] w-[360px] cursor-pointer
+        overflow-hidden rounded-2xl
+        transition-all duration-300
+        ${
+          isActive
+            ? "bg-[#FFF7F0] shadow-[8px_8px_0px_#F47721] -translate-y-1"
+            : "border border-[#51463E] bg-[#352D27] hover:-translate-y-1 hover:border-[#F47721]/50 hover:shadow-[0_12px_30px_rgba(41,35,31,0.2)]"
+        }
+      `}
     >
       {/* Upper Part */}
       <div
-        className={`h-[80%] p-6 border-b-2 border-dashed flex flex-col justify-between
-        ${
-          isActive
-            ? "border-richblack-300"
-            : "border-richblack-500"
-        }`}
+        className={`
+          flex h-[80%] flex-col justify-between
+          border-b-2 border-dashed p-6
+          ${
+            isActive
+              ? "border-[#EEDFD2]"
+              : "border-[#51463E]"
+          }
+        `}
       >
         <div>
           <h2
-            className={`text-2xl font-bold ${
-              isActive ? "text-richblack-900" : "text-richblack-5"
-            }`}
+            className={`
+              text-2xl font-bold transition-colors duration-300
+              ${
+                isActive
+                  ? "text-[#29231F]"
+                  : "text-[#FFF7F0] group-hover:text-[#FF9A52]"
+              }
+            `}
           >
             {cardData.heading}
           </h2>
 
           <p
-            className={`mt-4 text-base ${
-              isActive ? "text-richblack-600" : "text-richblack-400"
-            }`}
+            className={`
+              mt-4 text-base leading-6
+              ${
+                isActive
+                  ? "text-[#756B63]"
+                  : "text-[#C9BDB2]"
+              }
+            `}
           >
             {cardData.description}
           </p>
@@ -57,10 +75,15 @@ const CourseCard = ({ cardData, currentCard, setCurrentCard }) => {
 
       {/* Bottom */}
       <div
-        className={`h-[20%] px-6 flex justify-between items-center text-sm font-medium
-        ${
-          isActive ? "text-blue-500" : "text-richblack-300"
-        }`}
+        className={`
+          flex h-[20%] items-center justify-between
+          px-6 text-sm font-medium
+          ${
+            isActive
+              ? "text-[#C45D1B]"
+              : "text-[#D6CCC3]"
+          }
+        `}
       >
         <div className="flex items-center gap-2">
           <HiUsers className="text-lg" />

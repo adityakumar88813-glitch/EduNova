@@ -1,3 +1,4 @@
+
 import { useSelector } from "react-redux";
 import { Outlet } from "react-router-dom";
 
@@ -14,10 +15,10 @@ function Dashboard() {
 
   if (profileLoading || authLoading) {
     return (
-      <div className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center bg-richblack-900">
+      <div className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center bg-[#FFF7F0]">
         <div className="flex flex-col items-center gap-4">
-          <div className="spinner"></div>
-          <p className="text-sm text-richblack-300">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#EEDFD2] border-t-[#F47721]" />
+          <p className="text-sm font-medium text-[#756B63]">
             Loading dashboard...
           </p>
         </div>
@@ -26,20 +27,15 @@ function Dashboard() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-3.5rem)] bg-richblack-900">
-
-      {/* ================= SIDEBAR ================= */}
+    <div className="flex min-h-[calc(100vh-3.5rem)] bg-[#FFF7F0]">
+      {/* Sidebar */}
       <Sidebar />
 
-      {/* ================= MAIN CONTENT ================= */}
+      {/* Main Content */}
       <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
-
-        <div className="w-full px-5 py-8 sm:px-8 lg:px-10 xl:px-12">
-
+        <div className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 xl:px-12">
           <Outlet />
-
         </div>
-
       </main>
     </div>
   );

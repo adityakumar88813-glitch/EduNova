@@ -4,6 +4,15 @@ import axios from "axios";
 import { aiEndpoints } from "../../services/apis";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
+import {
+    FiCalendar,
+    FiClock,
+    FiPlus,
+    FiX,
+    FiCheckCircle,
+    FiBookOpen,
+    FiTarget,
+} from "react-icons/fi";
 
 const StudyPlanner = () => {
     const [subjects, setSubjects] = useState([
@@ -12,7 +21,7 @@ const StudyPlanner = () => {
 
     const [examDate, setExamDate] = useState("");
     const [dailyHours, setDailyHours] = useState(4);
-     const token = useSelector((state) => state.auth.token);
+    const token = useSelector((state) => state.auth.token);
     const [studyPlan, setStudyPlan] = useState(null);
     const [completedTasks, setCompletedTasks] = useState({});
     const [loading, setLoading] = useState(false);
@@ -88,10 +97,10 @@ const StudyPlanner = () => {
                     dailyHours: Number(dailyHours)
                 },
                 {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        }
-    }
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                }
             );
 
             if (response.data.success) {
@@ -135,15 +144,20 @@ const StudyPlanner = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 p-4 md:p-8">
-            <div className="mx-auto max-w-5xl">
+        <div className="min-h-screen bg-[#FFF7F0] p-3 sm:p-5 md:p-8">
+            <div className="mx-auto w-full max-w-5xl">
 
                 {/* Header */}
                 <div className="mb-8">
-                    <h1 className="text-3xl font-bold text-slate-900">
+                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F9EBDD] text-[#F47721]">
+                        <FiCalendar size={25} />
+                    </div>
+
+                    <h1 className="text-2xl font-bold text-[#29231F] sm:text-3xl">
                         AI Study Planner
                     </h1>
-                    <p className="mt-2 text-slate-500">
+
+                    <p className="mt-2 text-sm leading-6 text-[#756B63] sm:text-base">
                         Create a personalised study schedule with AI.
                     </p>
                 </div>
@@ -151,24 +165,32 @@ const StudyPlanner = () => {
                 {/* Input Form */}
                 <form
                     onSubmit={generatePlan}
-                    className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                    className="rounded-2xl border border-[#EEDFD2] bg-white p-4 shadow-sm sm:p-6"
                 >
-                    <h2 className="mb-5 text-xl font-bold text-slate-800">
-                        Plan Your Preparation
-                    </h2>
+                    <div className="mb-6 flex items-center gap-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F9EBDD] text-[#F47721]">
+                            <FiBookOpen size={20} />
+                        </div>
 
-                    <div className="mb-5">
-                        <div className="mb-3 flex items-center justify-between">
-                            <label className="font-semibold text-slate-700">
+                        <h2 className="text-lg font-bold text-[#29231F] sm:text-xl">
+                            Plan Your Preparation
+                        </h2>
+                    </div>
+
+                    {/* Subjects */}
+                    <div className="mb-6">
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                            <label className="font-semibold text-[#29231F]">
                                 Your Subjects
                             </label>
 
                             <button
                                 type="button"
                                 onClick={addSubject}
-                                className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+                                className="flex items-center gap-2 text-sm font-semibold text-[#F47721] transition-colors hover:text-[#C45D1B]"
                             >
-                                + Add Subject
+                                <FiPlus size={17} />
+                                Add Subject
                             </button>
                         </div>
 
@@ -176,7 +198,7 @@ const StudyPlanner = () => {
                             {subjects.map((subject, index) => (
                                 <div
                                     key={index}
-                                    className="flex flex-col gap-2 sm:flex-row"
+                                    className="flex flex-col gap-3 rounded-2xl border border-[#EEDFD2] bg-[#FFF7F0] p-3 sm:flex-row sm:items-center"
                                 >
                                     <input
                                         type="text"
@@ -189,7 +211,7 @@ const StudyPlanner = () => {
                                             )
                                         }
                                         placeholder={`Subject ${index + 1}, e.g. DBMS`}
-                                        className="min-w-0 flex-1 rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+                                        className="min-w-0 flex-1 rounded-2xl border border-[#E8D8CB] bg-white px-4 py-3 text-sm text-[#29231F] outline-none transition placeholder:text-[#A89A8E] focus:border-[#F47721] focus:ring-2 focus:ring-[#F47721]/15"
                                     />
 
                                     <select
@@ -201,7 +223,7 @@ const StudyPlanner = () => {
                                                 e.target.value
                                             )
                                         }
-                                        className="rounded-lg border border-slate-300 px-3 py-3 outline-none"
+                                        className="w-full rounded-2xl border border-[#E8D8CB] bg-white px-3 py-3 text-sm text-[#29231F] outline-none transition focus:border-[#F47721] sm:w-auto"
                                     >
                                         <option value="High">High Priority</option>
                                         <option value="Medium">Medium Priority</option>
@@ -211,8 +233,9 @@ const StudyPlanner = () => {
                                     <button
                                         type="button"
                                         onClick={() => removeSubject(index)}
-                                        className="rounded-lg border border-red-200 px-4 py-2 text-red-600 hover:bg-red-50"
+                                        className="flex items-center justify-center gap-2 rounded-2xl border border-red-200 bg-white px-4 py-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 sm:w-auto"
                                     >
+                                        <FiX size={16} />
                                         Remove
                                     </button>
                                 </div>
@@ -220,28 +243,33 @@ const StudyPlanner = () => {
                         </div>
                     </div>
 
-                    <div className="grid gap-5 md:grid-cols-2">
+                    {/* Exam Details */}
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div>
-                            <label className="mb-2 block font-semibold text-slate-700">
+                            <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#29231F]">
+                                <FiCalendar className="text-[#F47721]" />
                                 Exam Date
                             </label>
+
                             <input
                                 type="date"
                                 min={minDate}
                                 value={examDate}
                                 onChange={(e) => setExamDate(e.target.value)}
-                                className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+                                className="w-full rounded-2xl border border-[#E8D8CB] bg-[#FFF7F0] px-4 py-3 text-sm text-[#29231F] outline-none transition focus:border-[#F47721] focus:ring-2 focus:ring-[#F47721]/15"
                             />
                         </div>
 
                         <div>
-                            <label className="mb-2 block font-semibold text-slate-700">
+                            <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#29231F]">
+                                <FiClock className="text-[#F47721]" />
                                 Daily Study Hours
                             </label>
+
                             <select
                                 value={dailyHours}
                                 onChange={(e) => setDailyHours(e.target.value)}
-                                className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none"
+                                className="w-full rounded-2xl border border-[#E8D8CB] bg-[#FFF7F0] px-4 py-3 text-sm text-[#29231F] outline-none transition focus:border-[#F47721] focus:ring-2 focus:ring-[#F47721]/15"
                             >
                                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
                                     (hour) => (
@@ -257,9 +285,16 @@ const StudyPlanner = () => {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="mt-6 w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+                        className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F47721] py-3 font-semibold text-white transition-colors hover:bg-[#E56513] disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                        {loading ? "Creating Your Study Plan..." : "Generate Study Plan"}
+                        {loading ? (
+                            <>
+                                <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                                Creating Your Study Plan...
+                            </>
+                        ) : (
+                            "Generate Study Plan"
+                        )}
                     </button>
                 </form>
 
@@ -268,25 +303,26 @@ const StudyPlanner = () => {
                     <div className="mt-8">
 
                         {/* Progress */}
-                        <div className="mb-6 rounded-xl border border-slate-200 bg-white p-6">
+                        <div className="mb-6 rounded-2xl border border-[#EEDFD2] bg-white p-4 shadow-sm sm:p-6">
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <div>
-                                    <h2 className="text-xl font-bold text-slate-800">
+                                    <h2 className="text-lg font-bold text-[#29231F] sm:text-xl">
                                         Your Study Schedule
                                     </h2>
-                                    <p className="mt-1 text-sm text-slate-500">
+
+                                    <p className="mt-1 text-sm text-[#756B63]">
                                         {completedCount} of {allTasks} tasks completed
                                     </p>
                                 </div>
 
-                                <p className="text-2xl font-bold text-blue-600">
+                                <p className="text-2xl font-bold text-[#F47721]">
                                     {progress}%
                                 </p>
                             </div>
 
-                            <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-100">
+                            <div className="mt-4 h-3 overflow-hidden rounded-full bg-[#F9EBDD]">
                                 <div
-                                    className="h-full rounded-full bg-blue-600 transition-all"
+                                    className="h-full rounded-full bg-[#F47721] transition-all"
                                     style={{ width: `${progress}%` }}
                                 />
                             </div>
@@ -297,19 +333,21 @@ const StudyPlanner = () => {
                             {studyPlan.plan.map((day, dayIndex) => (
                                 <div
                                     key={dayIndex}
-                                    className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                                    className="rounded-2xl border border-[#EEDFD2] bg-white p-4 shadow-sm sm:p-5"
                                 >
-                                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                                         <div>
-                                            <h3 className="font-bold text-slate-800">
+                                            <h3 className="font-bold text-[#29231F]">
                                                 Day {day.day}
                                             </h3>
-                                            <p className="text-sm text-slate-500">
+
+                                            <p className="mt-1 text-sm text-[#756B63]">
                                                 {day.date}
                                             </p>
                                         </div>
 
-                                        <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">
+                                        <span className="flex items-center gap-2 rounded-2xl bg-[#F9EBDD] px-3 py-2 text-sm font-semibold text-[#C45D1B]">
+                                            <FiClock size={15} />
                                             {Math.round(
                                                 (day.totalStudyMinutes || 0) / 60 * 10
                                             ) / 10} hours
@@ -324,10 +362,10 @@ const StudyPlanner = () => {
                                             return (
                                                 <div
                                                     key={taskIndex}
-                                                    className={`flex gap-3 rounded-lg border p-4 ${
+                                                    className={`flex items-start gap-3 rounded-2xl border p-3 transition-colors sm:p-4 ${
                                                         done
                                                             ? "border-green-200 bg-green-50"
-                                                            : "border-slate-200"
+                                                            : "border-[#EEDFD2] bg-[#FFF7F0]"
                                                     }`}
                                                 >
                                                     <input
@@ -336,22 +374,29 @@ const StudyPlanner = () => {
                                                         onChange={() =>
                                                             toggleTask(dayIndex, taskIndex)
                                                         }
-                                                        className="mt-1 h-4 w-4 accent-green-600"
+                                                        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#F47721]"
                                                     />
 
                                                     <div className="min-w-0 flex-1">
-                                                        <p className={`font-semibold ${
+                                                        <p className={`break-words text-sm font-semibold sm:text-base ${
                                                             done
-                                                                ? "text-slate-400 line-through"
-                                                                : "text-slate-800"
+                                                                ? "text-[#756B63] line-through"
+                                                                : "text-[#29231F]"
                                                         }`}>
                                                             {task.subject}: {task.topic}
                                                         </p>
 
-                                                        <p className="mt-1 text-sm text-slate-500">
+                                                        <p className="mt-1 text-sm text-[#756B63]">
                                                             {task.duration} minutes · {task.type}
                                                         </p>
                                                     </div>
+
+                                                    {done && (
+                                                        <FiCheckCircle
+                                                            className="mt-0.5 shrink-0 text-green-600"
+                                                            size={19}
+                                                        />
+                                                    )}
                                                 </div>
                                             );
                                         })}
@@ -362,12 +407,16 @@ const StudyPlanner = () => {
 
                         {/* AI Tips */}
                         {studyPlan.tips?.length > 0 && (
-                            <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-6">
-                                <h3 className="mb-3 font-bold text-blue-900">
-                                    AI Study Tips
-                                </h3>
+                            <div className="mt-6 rounded-2xl border border-[#EEDFD2] bg-[#F9EBDD] p-4 sm:p-6">
+                                <div className="mb-3 flex items-center gap-2">
+                                    <FiTarget className="text-[#F47721]" size={20} />
 
-                                <ul className="list-inside list-disc space-y-2 text-sm text-blue-800">
+                                    <h3 className="font-bold text-[#29231F]">
+                                        AI Study Tips
+                                    </h3>
+                                </div>
+
+                                <ul className="list-inside list-disc space-y-2 text-sm leading-6 text-[#756B63]">
                                     {studyPlan.tips.map((tip, index) => (
                                         <li key={index}>{tip}</li>
                                     ))}
@@ -377,7 +426,7 @@ const StudyPlanner = () => {
 
                         <button
                             onClick={resetPlanner}
-                            className="mt-6 w-full rounded-lg border border-slate-300 bg-white py-3 font-semibold text-slate-700 hover:bg-slate-100"
+                            className="mt-6 w-full rounded-2xl border border-[#E8D8CB] bg-white py-3 font-semibold text-[#29231F] transition-colors hover:border-[#F47721] hover:bg-[#FFF7F0]"
                         >
                             Create New Study Plan
                         </button>

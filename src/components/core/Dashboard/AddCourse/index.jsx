@@ -1,4 +1,5 @@
-import RenderSteps from "./RenderSteps";
+
+import RenderSteps from "./RenderSteps"
 import {
   FiBookOpen,
   FiCheckCircle,
@@ -9,7 +10,7 @@ import {
   FiBell,
   FiFileText,
   FiArrowRight,
-} from "react-icons/fi";
+} from "react-icons/fi"
 
 export default function AddCourse() {
   const tips = [
@@ -53,41 +54,36 @@ export default function AddCourse() {
       title: "Course Notes",
       text: "Add useful notes and important information for students.",
     },
-  ];
+  ]
 
   return (
-    <div className="min-h-screen w-full bg-richblack-900 px-3 pb-12 pt-5 sm:px-6 lg:px-8">
-      <div className="mx-auto flex w-full max-w-[1450px] flex-col gap-8 xl:flex-row xl:items-start xl:gap-10">
+    <div className="min-h-screen w-full bg-[#FFF7F0] px-3 pb-12 pt-5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-[1450px] flex-col gap-6 xl:flex-row xl:items-start xl:gap-8">
 
-        {/* =====================================================
-            MAIN CONTENT
-        ===================================================== */}
-
+        {/* MAIN CONTENT */}
         <main className="min-w-0 flex-1">
 
           {/* Header */}
-          <div className="relative mb-7 overflow-hidden rounded-2xl border border-richblack-700 bg-richblack-800/70 p-5 shadow-[0_15px_50px_rgba(0,0,0,0.2)] sm:p-7">
+          <div className="relative mb-6 overflow-hidden rounded-2xl border border-[#EEDFD2] bg-white p-5 shadow-sm sm:p-7">
 
-            {/* Background Glow */}
-            <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-yellow-50/5 blur-3xl" />
+            {/* Background Decoration */}
+            <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#F47721]/10 blur-3xl" />
 
             <div className="relative flex items-start gap-4">
+              <div className="mt-1 h-12 w-1.5 shrink-0 rounded-full bg-[#F47721]" />
 
-              {/* Accent */}
-              <div className="mt-1 h-12 w-1.5 shrink-0 rounded-full bg-yellow-50 shadow-[0_0_20px_rgba(255,214,10,0.25)]" />
-
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="text-2xl font-bold tracking-tight text-richblack-5 sm:text-3xl lg:text-4xl">
+                  <h1 className="text-2xl font-bold tracking-tight text-[#29231F] sm:text-3xl lg:text-4xl">
                     Add Course
                   </h1>
 
-                  <span className="rounded-full border border-yellow-50/20 bg-yellow-50/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-yellow-50">
+                  <span className="rounded-full border border-[#F47721]/20 bg-[#F47721]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#C45D1B]">
                     Instructor
                   </span>
                 </div>
 
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-richblack-300 sm:text-base">
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#756B63] sm:text-base">
                   Create an engaging course by adding the details, content,
                   videos, and other information step by step.
                 </p>
@@ -96,43 +92,39 @@ export default function AddCourse() {
           </div>
 
           {/* Render Steps */}
-          <div className="relative overflow-hidden rounded-2xl border border-richblack-700 bg-richblack-800/40 shadow-[0_15px_50px_rgba(0,0,0,0.2)]">
+          <div className="overflow-hidden rounded-2xl border border-[#51463E] bg-[#29231F] shadow-[0_15px_40px_rgba(41,35,31,0.12)]">
 
-            {/* Top Line */}
-            <div className="h-px w-full bg-gradient-to-r from-transparent via-yellow-50/40 to-transparent" />
+            {/* Top Accent */}
+            <div className="h-1 w-full bg-gradient-to-r from-[#F47721] via-[#FF9A52] to-[#F47721]" />
 
-            <div className="p-3 sm:p-6 lg:p-8">
+            <div className="p-2 sm:p-5 lg:p-7">
               <RenderSteps />
             </div>
           </div>
         </main>
 
-        {/* =====================================================
-            COURSE TIPS
-        ===================================================== */}
+        {/* COURSE TIPS */}
+        <aside className="w-full xl:sticky xl:top-6 xl:w-[320px] 2xl:w-[360px]">
 
-        <aside className="w-full xl:sticky xl:top-6 xl:w-[350px] 2xl:w-[380px]">
-
-          <div className="overflow-hidden rounded-2xl border border-richblack-700 bg-richblack-800 shadow-[0_15px_50px_rgba(0,0,0,0.25)]">
+          <div className="overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27] shadow-[0_15px_40px_rgba(41,35,31,0.15)]">
 
             {/* Header */}
-            <div className="relative overflow-hidden border-b border-richblack-700 bg-richblack-800 px-5 py-5 sm:px-6">
+            <div className="relative overflow-hidden border-b border-[#51463E] bg-[#29231F] px-5 py-5 sm:px-6">
 
-              {/* Glow */}
-              <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-yellow-50/10 blur-3xl" />
+              {/* Background Decoration */}
+              <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#F47721]/10 blur-3xl" />
 
               <div className="relative flex items-center gap-3">
-
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-yellow-50/20 bg-yellow-50/10 text-yellow-50">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F47721]/20 bg-[#F47721]/10 text-[#FF9A52]">
                   <FiBookOpen className="text-xl" />
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-richblack-5">
+                  <h2 className="text-lg font-bold text-[#FFF7F0]">
                     Course Tips
                   </h2>
 
-                  <p className="mt-1 text-xs text-richblack-400">
+                  <p className="mt-1 text-xs text-[#B9A99C]">
                     Helpful guidelines for instructors
                   </p>
                 </div>
@@ -140,64 +132,31 @@ export default function AddCourse() {
             </div>
 
             {/* Tips List */}
-            <div className="p-4 sm:p-5">
-
+            <div className="p-3 sm:p-4">
               <div className="space-y-1">
 
                 {tips.map((tip, index) => (
                   <div
                     key={index}
-                    className="
-                      group flex gap-3 rounded-xl
-                      border border-transparent
-                      p-3
-                      transition-all duration-200
-                      hover:border-richblack-600
-                      hover:bg-richblack-700/50
-                    "
+                    className="group flex gap-3 rounded-xl border border-transparent p-3 transition-all duration-200 hover:border-[#51463E] hover:bg-[#29231F]"
                   >
 
                     {/* Icon */}
-                    <div
-                      className="
-                        mt-0.5 flex h-9 w-9 shrink-0
-                        items-center justify-center
-                        rounded-lg
-                        border border-richblack-600
-                        bg-richblack-700
-                        text-yellow-50
-                        transition-all duration-200
-                        group-hover:border-yellow-50/30
-                        group-hover:bg-yellow-50
-                        group-hover:text-richblack-900
-                      "
-                    >
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#51463E] bg-[#29231F] text-[#FF9A52] transition-all duration-200 group-hover:border-[#F47721]/40 group-hover:bg-[#F47721] group-hover:text-white">
                       {tip.icon}
                     </div>
 
                     {/* Text */}
                     <div className="min-w-0 flex-1">
-
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-semibold text-richblack-100">
+                        <p className="text-sm font-semibold text-[#FFF7F0]">
                           {tip.title}
                         </p>
 
-                        <FiArrowRight
-                          className="
-                            shrink-0
-                            text-sm
-                            text-richblack-600
-                            opacity-0
-                            transition-all duration-200
-                            group-hover:translate-x-1
-                            group-hover:text-yellow-50
-                            group-hover:opacity-100
-                          "
-                        />
+                        <FiArrowRight className="shrink-0 text-sm text-[#F47721] opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100" />
                       </div>
 
-                      <p className="mt-1 text-xs leading-5 text-richblack-400">
+                      <p className="mt-1 text-xs leading-5 text-[#B9A99C]">
                         {tip.text}
                       </p>
                     </div>
@@ -208,22 +167,19 @@ export default function AddCourse() {
             </div>
 
             {/* Bottom Note */}
-            <div className="border-t border-richblack-700 bg-richblack-900/60 px-5 py-4">
-
+            <div className="border-t border-[#51463E] bg-[#29231F] px-5 py-4">
               <div className="flex gap-3">
-
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-yellow-50/10 text-sm">
-                  💡
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F47721]/10 text-[#FF9A52]">
+                  <FiInfo />
                 </div>
 
-                <p className="text-xs leading-5 text-richblack-400">
-                  <span className="font-semibold text-richblack-100">
+                <p className="text-xs leading-5 text-[#B9A99C]">
+                  <span className="font-semibold text-[#FFF7F0]">
                     Pro tip:
                   </span>{" "}
                   Complete all required fields before publishing your course
                   to avoid validation issues.
                 </p>
-
               </div>
             </div>
 
@@ -231,5 +187,5 @@ export default function AddCourse() {
         </aside>
       </div>
     </div>
-  );
+  )
 }

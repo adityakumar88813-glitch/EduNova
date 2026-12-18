@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import {
   FiCheck,
@@ -22,20 +23,19 @@ export default function ChangeProfilePicture() {
 
   const fileInputRef = useRef(null);
 
-  // ================= SELECT IMAGE =================
+  // SELECT IMAGE
   const handleClick = () => {
     if (!loading) {
       fileInputRef.current?.click();
     }
   };
 
-  // ================= FILE CHANGE =================
+  // FILE CHANGE
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
 
     if (!file) return;
 
-    // Check image type
     const allowedTypes = [
       "image/jpeg",
       "image/png",
@@ -48,7 +48,6 @@ export default function ChangeProfilePicture() {
       return;
     }
 
-    // Check size - 5 MB
     if (file.size > 5 * 1024 * 1024) {
       toast.error("Image size must be less than 5MB.");
       return;
@@ -57,7 +56,7 @@ export default function ChangeProfilePicture() {
     setImageFile(file);
   };
 
-  // ================= PREVIEW =================
+  // PREVIEW
   useEffect(() => {
     if (!imageFile) {
       setPreviewSource(null);
@@ -77,7 +76,7 @@ export default function ChangeProfilePicture() {
     };
   }, [imageFile]);
 
-  // ================= UPLOAD =================
+  // UPLOAD
   const handleFileUpload = async () => {
     if (!imageFile) {
       toast.error("Please select an image first.");
@@ -104,9 +103,6 @@ export default function ChangeProfilePicture() {
 
       toast.success("Profile picture updated successfully!");
 
-      // Keep uploaded preview
-      // Don't immediately remove preview
-
       setImageFile(null);
 
       if (fileInputRef.current) {
@@ -124,7 +120,7 @@ export default function ChangeProfilePicture() {
     }
   };
 
-  // ================= CANCEL =================
+  // CANCEL
   const handleCancel = () => {
     setImageFile(null);
     setPreviewSource(null);
@@ -135,37 +131,32 @@ export default function ChangeProfilePicture() {
   };
 
   return (
-    <div className="my-8 overflow-hidden rounded-2xl border border-richblack-700 bg-richblack-800 shadow-lg">
+    <div className="my-6 w-full overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27] shadow-lg sm:my-8">
 
-      {/* ================= HEADER ================= */}
-      <div className="border-b border-richblack-700 px-6 py-5 md:px-8">
-
+      {/* HEADER */}
+      <div className="border-b border-[#51463E] px-4 py-5 sm:px-6 md:px-8">
         <div className="flex items-center gap-3">
-
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-yellow-50 text-richblack-900 shadow">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#29231F] text-[#FF9A52]">
             <FiImage size={21} />
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold text-richblack-5">
+            <h2 className="text-lg font-semibold text-[#FFF7F0]">
               Profile Picture
             </h2>
 
-            <p className="mt-1 text-xs text-richblack-400">
+            <p className="mt-1 text-xs text-[#B9A99C]">
               Update your profile photo
             </p>
           </div>
-
         </div>
-
       </div>
 
-      {/* ================= CONTENT ================= */}
-      <div className="flex flex-col gap-7 p-6 md:flex-row md:items-center md:p-8">
+      {/* CONTENT */}
+      <div className="flex flex-col gap-6 p-4 sm:p-6 md:flex-row md:items-center md:gap-8 md:p-8">
 
-        {/* ================= IMAGE ================= */}
+        {/* IMAGE */}
         <div className="relative mx-auto shrink-0 md:mx-0">
-
           <img
             src={
               previewSource ||
@@ -175,57 +166,52 @@ export default function ChangeProfilePicture() {
               }`
             }
             alt={`profile-${user?.firstName || "user"}`}
-            className="h-28 w-28 rounded-full border-4 border-richblack-700 object-cover shadow-xl md:h-32 md:w-32"
+            className="h-28 w-28 rounded-full border-4 border-[#51463E] bg-[#29231F] object-cover shadow-xl sm:h-32 sm:w-32"
           />
 
-          {/* New image indicator */}
           {previewSource && (
-            <div className="absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center rounded-full bg-green-500 text-white shadow-lg">
+            <div className="absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#352D27] bg-[#F47721] text-white shadow-lg">
               <FiCheck size={17} />
             </div>
           )}
-
         </div>
 
-        {/* ================= DETAILS ================= */}
-        <div className="flex-1">
-
-          <h3 className="text-base font-semibold text-richblack-5">
+        {/* DETAILS */}
+        <div className="min-w-0 flex-1">
+          <h3 className="text-center text-base font-semibold text-[#FFF7F0] md:text-left">
             {imageFile
               ? "New profile picture selected"
               : "Choose a profile picture"}
           </h3>
 
-          <p className="mt-1 max-w-[500px] text-sm leading-6 text-richblack-400">
+          <p className="mx-auto mt-2 max-w-[500px] text-center text-sm leading-6 text-[#B9A99C] md:mx-0 md:text-left">
             Upload a clear profile picture. This image will be displayed
             across your EduNova profile.
           </p>
 
-          {/* File info */}
+          {/* FILE INFO */}
           {imageFile && (
-            <div className="mt-4 flex items-center gap-3 rounded-lg border border-richblack-600 bg-richblack-700/50 p-3">
-
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-richblack-600">
-                <FiImage className="text-yellow-50" />
+            <div className="mt-4 flex min-w-0 items-center gap-3 rounded-2xl border border-[#51463E] bg-[#29231F] p-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#352D27]">
+                <FiImage className="text-[#FF9A52]" />
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-richblack-5">
+                <p className="truncate text-sm font-medium text-[#FFF7F0]">
                   {imageFile.name}
                 </p>
 
-                <p className="text-xs text-richblack-400">
+                <p className="mt-1 text-xs text-[#B9A99C]">
                   {(imageFile.size / 1024 / 1024).toFixed(2)} MB
                 </p>
               </div>
-
             </div>
           )}
 
-          {/* ================= BUTTONS ================= */}
-          <div className="mt-5 flex flex-wrap gap-3">
+          {/* BUTTONS */}
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 
-            {/* Select */}
+            {/* FILE INPUT */}
             <input
               type="file"
               ref={fileInputRef}
@@ -234,53 +220,51 @@ export default function ChangeProfilePicture() {
               accept="image/png,image/jpeg,image/gif,image/webp"
             />
 
+            {/* SELECT */}
             <button
               type="button"
               onClick={handleClick}
               disabled={loading}
-              className="rounded-lg bg-richblack-700 px-5 py-2.5 text-sm font-semibold text-richblack-5 transition hover:bg-richblack-600 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-2xl border border-[#51463E] bg-[#29231F] px-5 py-2.5 text-sm font-semibold text-[#FFF7F0] transition-colors duration-200 hover:border-[#F47721] hover:text-[#FF9A52] disabled:cursor-not-allowed disabled:opacity-50"
             >
+              <FiImage size={17} />
               Select Image
             </button>
 
-            {/* Cancel */}
+            {/* CANCEL */}
             {imageFile && (
               <button
                 type="button"
                 onClick={handleCancel}
                 disabled={loading}
-                className="flex items-center gap-2 rounded-lg border border-richblack-600 px-5 py-2.5 text-sm font-semibold text-richblack-200 transition hover:bg-richblack-700 disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-2xl border border-[#51463E] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#B9A99C] transition-colors duration-200 hover:bg-[#29231F] hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <FiX size={17} />
                 Cancel
               </button>
             )}
 
-            {/* Upload */}
+            {/* UPLOAD */}
             <button
               type="button"
               onClick={handleFileUpload}
               disabled={!imageFile || loading}
-              className="flex items-center gap-2 rounded-lg bg-yellow-50 px-5 py-2.5 text-sm font-semibold text-richblack-900 transition hover:bg-yellow-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-[#F47721] px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#E56513] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <FiUpload size={17} />
-
               {loading ? "Uploading..." : "Upload"}
             </button>
-
           </div>
 
-          {/* Requirements */}
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-richblack-400">
-            <span>✓ JPG</span>
-            <span>✓ PNG</span>
-            <span>✓ GIF</span>
-            <span>✓ WEBP</span>
-            <span>✓ Max 5MB</span>
+          {/* REQUIREMENTS */}
+          <div className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-[#B9A99C] md:justify-start">
+            <span>JPG</span>
+            <span>PNG</span>
+            <span>GIF</span>
+            <span>WEBP</span>
+            <span>Max 5MB</span>
           </div>
-
         </div>
-
       </div>
     </div>
   );

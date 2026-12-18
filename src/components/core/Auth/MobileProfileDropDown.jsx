@@ -1,3 +1,4 @@
+
 import { useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
@@ -42,7 +43,11 @@ export default function MobileProfileDropDown() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-x-1"
+        className="
+          flex items-center gap-x-2 rounded-full
+          border border-[#51463E] bg-[#352D27]
+          p-1.5 transition-colors hover:border-[#F47721]
+        "
         aria-label="Open profile menu"
         aria-expanded={open}
       >
@@ -53,7 +58,7 @@ export default function MobileProfileDropDown() {
         />
 
         <AiOutlineCaretDown
-          className={`text-sm text-richblack-100 transition-transform duration-200 ${
+          className={`mr-1 text-sm text-[#F47721] transition-transform duration-200 ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -62,16 +67,25 @@ export default function MobileProfileDropDown() {
       {/* Dropdown */}
       {open && (
         <div
-          className="absolute right-0 top-[118%] z-[1000] min-w-[170px] overflow-hidden rounded-lg border border-richblack-700 bg-richblack-800 shadow-lg"
+          className="
+            absolute right-0 top-[118%] z-[1000]
+            min-w-[190px] overflow-hidden rounded-2xl
+            border border-[#51463E] bg-[#29231F]
+            shadow-[0_12px_30px_rgba(0,0,0,0.3)]
+          "
           role="menu"
         >
           {/* Dashboard */}
           <Link
             to="/dashboard/my-profile"
             onClick={closeDropdown}
-            className="flex w-full items-center gap-x-2 px-3 py-3 text-sm text-richblack-100 transition-all duration-200 hover:bg-richblack-700"
+            className="
+              flex w-full items-center gap-x-3 px-4 py-3
+              text-sm font-medium text-[#F7EFE8]
+              transition-colors hover:bg-[#352D27] hover:text-[#FF9A52]
+            "
           >
-            <VscDashboard className="text-lg" />
+            <VscDashboard className="text-lg text-[#F47721]" />
             <span>Dashboard</span>
           </Link>
 
@@ -79,9 +93,13 @@ export default function MobileProfileDropDown() {
           <Link
             to="/"
             onClick={closeDropdown}
-            className="flex w-full items-center gap-x-2 border-t border-richblack-700 px-3 py-3 text-sm text-richblack-100 transition-all duration-200 hover:bg-richblack-700"
+            className="
+              flex w-full items-center gap-x-3 border-t border-[#51463E]
+              px-4 py-3 text-sm font-medium text-[#F7EFE8]
+              transition-colors hover:bg-[#352D27] hover:text-[#FF9A52]
+            "
           >
-            <AiOutlineHome className="text-lg" />
+            <AiOutlineHome className="text-lg text-[#F47721]" />
             <span>Home</span>
           </Link>
 
@@ -89,9 +107,13 @@ export default function MobileProfileDropDown() {
           <Link
             to="/catalog"
             onClick={closeDropdown}
-            className="flex w-full items-center gap-x-2 border-t border-richblack-700 px-3 py-3 text-sm text-richblack-100 transition-all duration-200 hover:bg-richblack-700"
+            className="
+              flex w-full items-center gap-x-3 border-t border-[#51463E]
+              px-4 py-3 text-sm font-medium text-[#F7EFE8]
+              transition-colors hover:bg-[#352D27] hover:text-[#FF9A52]
+            "
           >
-            <PiNotebook className="text-lg" />
+            <PiNotebook className="text-lg text-[#F47721]" />
             <span>Catalog</span>
           </Link>
 
@@ -99,9 +121,13 @@ export default function MobileProfileDropDown() {
           <Link
             to="/about"
             onClick={closeDropdown}
-            className="flex w-full items-center gap-x-2 border-t border-richblack-700 px-3 py-3 text-sm text-richblack-100 transition-all duration-200 hover:bg-richblack-700"
+            className="
+              flex w-full items-center gap-x-3 border-t border-[#51463E]
+              px-4 py-3 text-sm font-medium text-[#F7EFE8]
+              transition-colors hover:bg-[#352D27] hover:text-[#FF9A52]
+            "
           >
-            <TbMessage2Plus className="text-lg" />
+            <TbMessage2Plus className="text-lg text-[#F47721]" />
             <span>About Us</span>
           </Link>
 
@@ -109,9 +135,13 @@ export default function MobileProfileDropDown() {
           <Link
             to="/contact"
             onClick={closeDropdown}
-            className="flex w-full items-center gap-x-2 border-t border-richblack-700 px-3 py-3 text-sm text-richblack-100 transition-all duration-200 hover:bg-richblack-700"
+            className="
+              flex w-full items-center gap-x-3 border-t border-[#51463E]
+              px-4 py-3 text-sm font-medium text-[#F7EFE8]
+              transition-colors hover:bg-[#352D27] hover:text-[#FF9A52]
+            "
           >
-            <MdOutlineContactPhone className="text-lg" />
+            <MdOutlineContactPhone className="text-lg text-[#F47721]" />
             <span>Contact Us</span>
           </Link>
 
@@ -119,9 +149,13 @@ export default function MobileProfileDropDown() {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-x-2 border-t border-richblack-700 px-3 py-3 text-sm text-richblack-100 transition-all duration-200 hover:bg-richblack-700"
+            className="
+              flex w-full items-center gap-x-3 border-t border-[#51463E]
+              px-4 py-3 text-left text-sm font-medium text-[#F7EFE8]
+              transition-colors hover:bg-[#352D27] hover:text-[#FF9A52]
+            "
           >
-            <VscSignOut className="text-lg" />
+            <VscSignOut className="text-lg text-[#F47721]" />
             <span>Logout</span>
           </button>
         </div>

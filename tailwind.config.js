@@ -1,3 +1,4 @@
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
@@ -11,36 +12,71 @@ module.exports = {
       },
 
       colors: {
+        // Dark Brown / Neutral Theme
         richblack: {
-          5: "#F1F2FF",
-          25: "#DBDDEA",
-          50: "#C5C7D4",
-          100: "#AFB2BF",
-          200: "#999DAA",
-          300: "#838894",
-          400: "#6E727F",
-          500: "#585D69",
-          600: "#424854",
-          700: "#2C333F",
-          800: "#161D29",
-          900: "#000814",
+          5: "#FFF7F0",
+          25: "#F9EBDD",
+          50: "#EEDFD2",
+          100: "#E8D8CB",
+          200: "#C9BDB2",
+          300: "#B9A99C",
+          400: "#A89A8E",
+          500: "#756B63",
+          600: "#5B5048",
+          700: "#51463E",
+          800: "#352D27",
+          900: "#29231F",
         },
 
+        // Warm Brown
         richblue: {
-          5: "#ECF5FF",
-          25: "#C6D6E1",
-          50: "#A0B7C3",
-          100: "#7A98A6",
-          200: "#537988",
-          300: "#2C5A6A",
-          400: "#073B4C",
-          500: "#063544",
-          600: "#042E3B",
-          700: "#072A35",
-          800: "#022B32",
-          900: "#001B1D",
+          5: "#FFF7F0",
+          25: "#F9EBDD",
+          50: "#EEDFD2",
+          100: "#E8D8CB",
+          200: "#C9BDB2",
+          300: "#B9A99C",
+          400: "#A89A8E",
+          500: "#756B63",
+          600: "#5B5048",
+          700: "#51463E",
+          800: "#352D27",
+          900: "#29231F",
         },
 
+        // Orange Accent
+        orange: {
+          5: "#FFF7F0",
+          25: "#FFE5D2",
+          50: "#FFD0AD",
+          100: "#FFB477",
+          200: "#FF9A52",
+          300: "#F47721",
+          400: "#E56513",
+          500: "#D85D12",
+          600: "#C45D1B",
+          700: "#A94B15",
+          800: "#853A10",
+          900: "#632B0C",
+        },
+
+        // Cream Background
+        cream: {
+          5: "#FFFFFF",
+          25: "#FFF7F0",
+          50: "#F9EBDD",
+          100: "#F3E2D3",
+          200: "#EEDFD2",
+          300: "#E8D8CB",
+          400: "#DCC9B9",
+          500: "#C9BDB2",
+          600: "#A89A8E",
+          700: "#756B63",
+          800: "#51463E",
+          900: "#352D27",
+        },
+
+        // Keep existing green color names for compatibility
         caribbeangreen: {
           5: "#C1FFFD",
           25: "#8F3FDE",
@@ -56,7 +92,7 @@ module.exports = {
           900: "#001B0D",
         },
 
-
+        // Keep existing brown color names for compatibility
         brown: {
           5: "#FFF4C4",
           25: "#FFE395",
@@ -74,7 +110,6 @@ module.exports = {
       },
     },
   },
-  
 
   plugins: [],
 };

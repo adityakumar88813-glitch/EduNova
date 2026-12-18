@@ -1,6 +1,8 @@
+
 import React, { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { useLocation, useNavigate, useParams } from "react-router-dom"
+import { FiClock } from "react-icons/fi"
 
 import {
   markLectureAsComplete,
@@ -11,7 +13,6 @@ import {
 } from "../../../slices/viewCourseSlice"
 
 import IconBtn from "../../common/IconBtn"
-
 
 const VideoDetails = () => {
   const { courseId, sectionId, subSectionId } = useParams()
@@ -31,11 +32,7 @@ const VideoDetails = () => {
   const [videoEnded, setVideoEnded] = useState(false)
   const [loading, setLoading] = useState(false)
 
-
-  // =========================================================
   // FIND CURRENT VIDEO
-  // =========================================================
-
   useEffect(() => {
     if (
       !courseSectionData ||
@@ -55,39 +52,23 @@ const VideoDetails = () => {
 
     const currentVideo =
       currentSection.subSection?.find(
-        (subSection) =>
-          subSection._id === subSectionId
+        (subSection) => subSection._id === subSectionId
       )
 
     if (!currentVideo) {
-      console.log(
-        "SubSection not found:",
-        subSectionId
-      )
+      console.log("SubSection not found:", subSectionId)
       return
     }
 
-
-    // =======================================================
     // DEBUG
-    // =======================================================
-
     console.log("========== CURRENT VIDEO ==========")
     console.log("Title:", currentVideo.title)
-    console.log(
-      "Video URL:",
-      currentVideo.videoUrl
-    )
-    console.log(
-      "Duration:",
-      currentVideo.timeDuration
-    )
+    console.log("Video URL:", currentVideo.videoUrl)
+    console.log("Duration:", currentVideo.timeDuration)
     console.log("===================================")
-
 
     setVideoData(currentVideo)
     setVideoEnded(false)
-
   }, [
     courseSectionData,
     sectionId,
@@ -95,13 +76,8 @@ const VideoDetails = () => {
     location.pathname,
   ])
 
-
-  // =========================================================
   // FIRST VIDEO
-  // =========================================================
-
   const isFirstVideo = () => {
-
     if (
       !courseSectionData ||
       courseSectionData.length === 0
@@ -119,9 +95,7 @@ const VideoDetails = () => {
     }
 
     const currentSubSectionIndex =
-      courseSectionData[
-        currentSectionIndex
-      ]?.subSection?.findIndex(
+      courseSectionData[currentSectionIndex]?.subSection?.findIndex(
         (data) => data._id === subSectionId
       )
 
@@ -131,13 +105,8 @@ const VideoDetails = () => {
     )
   }
 
-
-  // =========================================================
   // LAST VIDEO
-  // =========================================================
-
   const isLastVideo = () => {
-
     if (
       !courseSectionData ||
       courseSectionData.length === 0
@@ -155,9 +124,7 @@ const VideoDetails = () => {
     }
 
     const currentSubSectionIndex =
-      courseSectionData[
-        currentSectionIndex
-      ]?.subSection?.findIndex(
+      courseSectionData[currentSectionIndex]?.subSection?.findIndex(
         (data) => data._id === subSectionId
       )
 
@@ -165,24 +132,16 @@ const VideoDetails = () => {
       courseSectionData.length - 1
 
     const lastSubSectionIndex =
-      courseSectionData[
-        currentSectionIndex
-      ]?.subSection?.length - 1
+      courseSectionData[currentSectionIndex]?.subSection?.length - 1
 
     return (
       currentSectionIndex === lastSectionIndex &&
-      currentSubSectionIndex ===
-        lastSubSectionIndex
+      currentSubSectionIndex === lastSubSectionIndex
     )
   }
 
-
-  // =========================================================
   // NEXT VIDEO
-  // =========================================================
-
   const goToNextVideo = () => {
-
     if (
       !courseSectionData ||
       courseSectionData.length === 0
@@ -200,27 +159,18 @@ const VideoDetails = () => {
     }
 
     const currentSubSectionIndex =
-      courseSectionData[
-        currentSectionIndex
-      ]?.subSection?.findIndex(
+      courseSectionData[currentSectionIndex]?.subSection?.findIndex(
         (data) => data._id === subSectionId
       )
 
     const currentSection =
-      courseSectionData[
-        currentSectionIndex
-      ]
+      courseSectionData[currentSectionIndex]
 
-
-    // =======================================================
     // NEXT VIDEO IN SAME SECTION
-    // =======================================================
-
     if (
       currentSubSectionIndex <
       currentSection.subSection.length - 1
     ) {
-
       const nextSubSectionId =
         currentSection.subSection[
           currentSubSectionIndex + 1
@@ -233,15 +183,9 @@ const VideoDetails = () => {
       return
     }
 
-
-    // =======================================================
     // NEXT SECTION
-    // =======================================================
-
     const nextSection =
-      courseSectionData[
-        currentSectionIndex + 1
-      ]
+      courseSectionData[currentSectionIndex + 1]
 
     if (!nextSection) {
       return
@@ -259,13 +203,8 @@ const VideoDetails = () => {
     )
   }
 
-
-  // =========================================================
   // PREVIOUS VIDEO
-  // =========================================================
-
   const goToPrevVideo = () => {
-
     if (
       !courseSectionData ||
       courseSectionData.length === 0
@@ -283,23 +222,14 @@ const VideoDetails = () => {
     }
 
     const currentSubSectionIndex =
-      courseSectionData[
-        currentSectionIndex
-      ]?.subSection?.findIndex(
+      courseSectionData[currentSectionIndex]?.subSection?.findIndex(
         (data) => data._id === subSectionId
       )
 
-
-    // =======================================================
     // PREVIOUS VIDEO IN SAME SECTION
-    // =======================================================
-
     if (currentSubSectionIndex > 0) {
-
       const prevSubSectionId =
-        courseSectionData[
-          currentSectionIndex
-        ].subSection[
+        courseSectionData[currentSectionIndex].subSection[
           currentSubSectionIndex - 1
         ]._id
 
@@ -310,15 +240,9 @@ const VideoDetails = () => {
       return
     }
 
-
-    // =======================================================
     // PREVIOUS SECTION
-    // =======================================================
-
     const previousSection =
-      courseSectionData[
-        currentSectionIndex - 1
-      ]
+      courseSectionData[currentSectionIndex - 1]
 
     if (!previousSection) {
       return
@@ -338,387 +262,158 @@ const VideoDetails = () => {
     )
   }
 
-
-  // =========================================================
   // MARK LECTURE COMPLETE
-  // =========================================================
-
   const handleLectureCompletion = async () => {
-
     try {
-
       setLoading(true)
 
-      const res =
-        await markLectureAsComplete(
-          {
-            courseId: courseId,
-            subSectionId: subSectionId,
-          },
-          token
-        )
-
-      if (res) {
-
-        dispatch(
-          updateCompletedLectures(
-            subSectionId
-          )
-        )
-      }
-
-    } catch (error) {
-
-      console.log(
-        "Error completing lecture:",
-        error
+      const res = await markLectureAsComplete(
+        {
+          courseId: courseId,
+          subSectionId: subSectionId,
+        },
+        token
       )
 
+      if (res) {
+        dispatch(
+          updateCompletedLectures(subSectionId)
+        )
+      }
+    } catch (error) {
+      console.log("Error completing lecture:", error)
     } finally {
-
       setLoading(false)
-
     }
   }
 
-
-  // =========================================================
   // LOADING
-  // =========================================================
-
   if (!videoData) {
-
     return (
-      <div className="flex min-h-[500px] items-center justify-center text-white">
-
+      <div className="flex min-h-[500px] items-center justify-center rounded-2xl bg-[#29231F] text-[#FFF7F0]">
         <div className="text-center">
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#51463E] border-t-[#F47721]" />
 
-          <div
-            className="
-              mx-auto
-              mb-4
-              h-10
-              w-10
-              animate-spin
-              rounded-full
-              border-4
-              border-richblack-600
-              border-t-yellow-50
-            "
-          />
-
-          <p className="text-sm text-richblack-300">
+          <p className="text-sm text-[#B9A99C]">
             Loading video...
           </p>
-
         </div>
-
       </div>
     )
   }
 
-
-  // =========================================================
   // MAIN UI
-  // =========================================================
-
   return (
-    <div className="flex flex-col gap-5 text-white">
-
-
-      {/* =====================================================
-          VIDEO PLAYER
-      ====================================================== */}
-
-      <div
-        className="
-          relative
-          overflow-hidden
-          rounded-xl
-          border
-          border-richblack-700
-          bg-black
-          shadow-2xl
-        "
-      >
-
+    <div className="flex min-w-0 flex-col gap-5 text-[#FFF7F0]">
+      {/* VIDEO PLAYER */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#51463E] bg-black shadow-xl">
         <video
           key={videoData.videoUrl}
-          className="
-            aspect-video
-            w-full
-            bg-black
-            object-contain
-          "
+          className="aspect-video w-full bg-black object-contain"
           src={videoData.videoUrl}
           controls
           playsInline
           preload="metadata"
           onEnded={() => setVideoEnded(true)}
           onError={(error) => {
-            console.error(
-              "VIDEO PLAY ERROR:",
-              error
-            )
-            console.log(
-              "VIDEO URL:",
-              videoData.videoUrl
-            )
+            console.error("VIDEO PLAY ERROR:", error)
+            console.log("VIDEO URL:", videoData.videoUrl)
           }}
         />
-
       </div>
 
-
-      {/* =====================================================
-          VIDEO END SCREEN
-      ====================================================== */}
-
+      {/* VIDEO END SCREEN */}
       {videoEnded && (
-        <div
-          className="
-            rounded-xl
-            border
-            border-richblack-700
-            bg-richblack-800
-            p-6
-            text-center
-          "
-        >
-
-          {/* =================================================
-              COMPLETION BUTTON
-          ================================================= */}
-
-          {!completedLectures.includes(
-            subSectionId
-          ) && (
-
+        <div className="rounded-2xl border border-[#51463E] bg-[#352D27] p-5 text-center sm:p-6">
+          {/* COMPLETION BUTTON */}
+          {!completedLectures.includes(subSectionId) && (
             <IconBtn
               disabled={loading}
-              onclick={
-                handleLectureCompletion
-              }
+              onclick={handleLectureCompletion}
               text={
                 !loading
                   ? "Mark As Completed"
                   : "Loading..."
               }
-              customClasses="
-                mx-auto
-                max-w-max
-                px-5
-                text-lg
-              "
+              customClasses="mx-auto max-w-max justify-center rounded-2xl px-5 py-3 text-sm sm:text-base"
             />
-
           )}
 
-
-          {/* =================================================
-              REWATCH BUTTON
-          ================================================= */}
-
+          {/* REWATCH BUTTON */}
           <button
             type="button"
             disabled={loading}
             onClick={() => {
               setVideoEnded(false)
 
-              const video =
-                document.querySelector(
-                  "video"
-                )
+              const video = document.querySelector("video")
 
               if (video) {
                 video.currentTime = 0
                 video.play()
               }
             }}
-            className="
-              mx-auto
-              mt-3
-              block
-              rounded-lg
-              border
-              border-richblack-500
-              bg-richblack-700
-              px-5
-              py-2
-              text-lg
-              font-semibold
-              text-white
-              transition-all
-              hover:border-yellow-50
-              hover:text-yellow-50
-            "
+            className="mx-auto mt-3 block rounded-2xl border border-[#51463E] bg-[#29231F] px-5 py-3 text-sm font-semibold text-[#E8DCD2] transition-colors duration-200 hover:border-[#F47721] hover:text-[#FF9A52] disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
           >
             Rewatch
           </button>
 
-
-          {/* =================================================
-              NAVIGATION
-          ================================================= */}
-
-          <div className="mt-8 flex justify-center gap-4">
-
+          {/* NAVIGATION */}
+          <div className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
             {!isFirstVideo() && (
-
               <button
                 disabled={loading}
                 onClick={goToPrevVideo}
-                className="
-                  rounded-lg
-                  border
-                  border-richblack-500
-                  bg-richblack-800
-                  px-5
-                  py-2
-                  font-semibold
-                  text-white
-                  transition-all
-                  hover:border-yellow-50
-                  hover:text-yellow-50
-                "
+                className="rounded-2xl border border-[#51463E] bg-[#29231F] px-5 py-3 text-sm font-semibold text-[#E8DCD2] transition-colors duration-200 hover:border-[#F47721] hover:text-[#FF9A52] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 ← Prev
               </button>
-
             )}
 
-
             {!isLastVideo() && (
-
               <button
                 disabled={loading}
                 onClick={goToNextVideo}
-                className="
-                  rounded-lg
-                  bg-yellow-50
-                  px-5
-                  py-2
-                  font-semibold
-                  text-richblack-900
-                  transition-all
-                  hover:bg-yellow-100
-                "
+                className="rounded-2xl bg-[#F47721] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#E56513] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Next →
               </button>
-
             )}
-
           </div>
-
         </div>
       )}
 
-
-      {/* =====================================================
-          VIDEO INFORMATION
-      ====================================================== */}
-
-      <div
-        className="
-          rounded-xl
-          border
-          border-richblack-700
-          bg-richblack-800/50
-          p-5
-        "
-      >
-
-        <div
-          className="
-            flex
-            flex-wrap
-            items-center
-            justify-between
-            gap-3
-          "
-        >
-
-          {/* =================================================
-              TITLE
-          ================================================= */}
-
-          <div>
-
-            <p
-              className="
-                mb-1
-                text-xs
-                uppercase
-                tracking-wider
-                text-yellow-50
-              "
-            >
+      {/* VIDEO INFORMATION */}
+      <div className="rounded-2xl border border-[#51463E] bg-[#352D27] p-5 sm:p-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          {/* TITLE */}
+          <div className="min-w-0">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#FF9A52]">
               Current Lecture
             </p>
 
-            <h1
-              className="
-                text-2xl
-                font-bold
-                text-white
-              "
-            >
+            <h1 className="break-words text-xl font-bold text-[#FFF7F0] sm:text-2xl">
               {videoData.title}
             </h1>
-
           </div>
 
-
-          {/* =================================================
-              DURATION
-          ================================================= */}
-
+          {/* DURATION */}
           {videoData.timeDuration && (
-
-            <div
-              className="
-                rounded-lg
-                border
-                border-richblack-600
-                bg-richblack-700
-                px-4
-                py-2
-                text-sm
-                text-richblack-200
-              "
-            >
-              ⏱ {videoData.timeDuration}
+            <div className="flex w-fit shrink-0 items-center gap-2 rounded-2xl border border-[#51463E] bg-[#29231F] px-4 py-2 text-sm text-[#E8DCD2]">
+              <FiClock className="text-[#FF9A52]" />
+              {videoData.timeDuration}
             </div>
-
           )}
-
         </div>
 
+        {/* DIVIDER */}
+        <div className="my-5 h-px bg-[#51463E]" />
 
-        {/* ===================================================
-            DIVIDER
-        ==================================================== */}
-
-        <div className="my-4 h-px bg-richblack-700" />
-
-
-        {/* ===================================================
-            DESCRIPTION
-        ==================================================== */}
-
-        <p
-          className="
-            text-sm
-            leading-6
-            text-richblack-300
-          "
-        >
+        {/* DESCRIPTION */}
+        <p className="whitespace-pre-line break-words text-sm leading-6 text-[#B9A99C]">
           {videoData.description}
         </p>
-
       </div>
-
     </div>
   )
 }

@@ -14,24 +14,26 @@ export default function SidebarLink({ link, iconName }) {
     return matchPath({ path: route }, location.pathname)
   }
 
+  const isActive = matchRoute(link.path)
+
   return (
     <NavLink
       to={link.path}
       onClick={() => dispatch(resetCourseState())}
-      className={`relative px-8 py-2 text-sm font-medium ${
-        matchRoute(link.path)
-          ? "bg-yellow-800 text-yellow-50"
-          : "bg-opacity-0 text-richblack-300"
-      } transition-all duration-200`}
+      className={`relative mx-3 flex items-center rounded-2xl px-5 py-3 text-sm font-medium transition-colors duration-200 ${
+        isActive
+          ? "bg-[#F47721] text-white"
+          : "bg-transparent text-[#B9A99C] hover:bg-[#352D27] hover:text-[#FF9A52]"
+      }`}
     >
       <span
-        className={`absolute left-0 top-0 h-full w-[0.15rem] bg-yellow-50 ${
-          matchRoute(link.path) ? "opacity-100" : "opacity-0"
+        className={`absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-white transition-opacity duration-200 ${
+          isActive ? "opacity-100" : "opacity-0"
         }`}
-      ></span>
-      <div className="flex items-center gap-x-2">
-        {/* Icon Goes Here */}
-        <Icon className="text-lg" />
+      />
+
+      <div className="flex items-center gap-x-3">
+        <Icon className="shrink-0 text-lg" />
         <span>{link.name}</span>
       </div>
     </NavLink>

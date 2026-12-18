@@ -11,6 +11,7 @@ const {
   CREATE_COURSE_API,
   EDIT_COURSE_API,
   CREATE_SECTION_API,
+  CREATE_CATEGORY_API,
   CREATE_SUBSECTION_API,
   UPDATE_SECTION_API,
   UPDATE_SUBSECTION_API,
@@ -80,6 +81,36 @@ export const fetchCourseCategories = async () => {
   }
   return result
 }
+
+export const createCourseCategory = async (data, token) => {
+  try {
+    const response = await apiConnector(
+      "POST",
+      CREATE_CATEGORY_API,
+      data,
+      {
+        Authorization: `Bearer ${token}`,
+      }
+    );
+
+    if (!response?.data?.success) {
+      throw new Error(response?.data?.message || "Category creation failed");
+    }
+
+    toast.success("Category created successfully");
+
+    return response.data.data;
+
+  } catch (error) {
+    console.error("CREATE CATEGORY ERROR:", error);
+
+    toast.error(
+      error?.response?.data?.message || error.message
+    );
+
+    return null;
+  }
+};
 
 // add the course details
 export const addCourseDetails = async (data, token) => {

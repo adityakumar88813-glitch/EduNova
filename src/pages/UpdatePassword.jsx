@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai"
 import { BiArrowBack } from "react-icons/bi"
@@ -11,6 +12,7 @@ function UpdatePassword() {
   const dispatch = useDispatch()
   const location = useLocation()
   const { loading } = useSelector((state) => state.auth)
+
   const [formData, setFormData] = useState({
     password: "",
     confirmPassword: "",
@@ -35,80 +37,104 @@ function UpdatePassword() {
   }
 
   return (
-    <div className="grid min-h-[calc(100vh-3.5rem)] place-items-center">
+    <div className="grid min-h-[calc(100vh-3.5rem)] place-items-center bg-[#FFF7F0] px-4 py-8">
       {loading ? (
-        <div className="spinner"></div>
-      ) : (
-        <div className="max-w-[500px] p-4 lg:p-8">
-          <h1 className="text-[1.875rem] font-semibold leading-[2.375rem] text-richblack-5">
-            Choose new password
-          </h1>
-          <p className="my-4 text-[1.125rem] leading-[1.625rem] text-richblack-100">
-            Almost done. Enter your new password and youre all set.
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#EEDFD2] border-t-[#F47721]" />
+          <p className="text-sm font-medium text-[#756B63]">
+            Updating password...
           </p>
-          <form onSubmit={handleOnSubmit}>
-            <label className="relative">
-              <p className="mb-1 text-[0.875rem] leading-[1.375rem] text-richblack-5">
-                New Password <sup className="text-pink-200">*</sup>
-              </p>
-              <input
-                required
-                type={showPassword ? "text" : "password"}
-                name="password"
-                value={password}
-                onChange={handleOnChange}
-                placeholder="Enter Password"
-                className="form-style w-full !pr-10"
-              />
-              <span
-                onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-[38px] z-[10] cursor-pointer"
-              >
-                {showPassword ? (
-                  <AiOutlineEyeInvisible fontSize={24} fill="#AFB2BF" />
-                ) : (
-                  <AiOutlineEye fontSize={24} fill="#AFB2BF" />
-                )}
-              </span>
-            </label>
-            <label className="relative mt-3 block">
-              <p className="mb-1 text-[0.875rem] leading-[1.375rem] text-richblack-5">
-                Confirm New Password <sup className="text-pink-200">*</sup>
-              </p>
-              <input
-                required
-                type={showConfirmPassword ? "text" : "password"}
-                name="confirmPassword"
-                value={confirmPassword}
-                onChange={handleOnChange}
-                placeholder="Confirm Password"
-                className="form-style w-full !pr-10"
-              />
-              <span
-                onClick={() => setShowConfirmPassword((prev) => !prev)}
-                className="absolute right-3 top-[38px] z-[10] cursor-pointer"
-              >
-                {showConfirmPassword ? (
-                  <AiOutlineEyeInvisible fontSize={24} fill="#AFB2BF" />
-                ) : (
-                  <AiOutlineEye fontSize={24} fill="#AFB2BF" />
-                )}
-              </span>
-            </label>
+        </div>
+      ) : (
+        <div className="w-full max-w-[500px] overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27] shadow-[0_20px_60px_rgba(41,35,31,0.18)]">
+          <div className="h-1.5 w-full bg-[#F47721]" />
 
-            <button
-              type="submit"
-              className="mt-6 w-full rounded-[8px] bg-yellow-50 py-[12px] px-[12px] font-medium text-richblack-900"
-            >
-              Reset Password
-            </button>
-          </form>
-          <div className="mt-6 flex items-center justify-between">
-            <Link to="/login">
-              <p className="flex items-center gap-x-2 text-richblack-5">
-                <BiArrowBack /> Back To Login
+          <div className="p-6 sm:p-8 lg:p-10">
+            <div className="mb-7">
+              <h1 className="text-2xl font-semibold leading-tight text-[#FFF7F0] sm:text-3xl">
+                Choose new password
+              </h1>
+
+              <p className="mt-3 text-sm leading-6 text-[#B9A99C] sm:text-base">
+                Almost done. Enter your new password and you're all set.
               </p>
-            </Link>
+            </div>
+
+            <form onSubmit={handleOnSubmit}>
+              {/* New Password */}
+              <label className="relative block">
+                <p className="mb-2 text-sm font-medium text-[#E8DCD2]">
+                  New Password <sup className="text-[#F47721]">*</sup>
+                </p>
+
+                <input
+                  required
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={password}
+                  onChange={handleOnChange}
+                  placeholder="Enter Password"
+                  className="w-full rounded-2xl border border-[#51463E] bg-[#29231F] px-4 py-3 pr-12 text-sm text-[#FFF7F0] outline-none transition-colors placeholder:text-[#8F8176] focus:border-[#F47721] focus:ring-2 focus:ring-[#F47721]/20 sm:text-base"
+                />
+
+                <span
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-4 top-[39px] z-10 cursor-pointer text-[#B9A99C] transition-colors hover:text-[#FF9A52]"
+                >
+                  {showPassword ? (
+                    <AiOutlineEyeInvisible fontSize={22} />
+                  ) : (
+                    <AiOutlineEye fontSize={22} />
+                  )}
+                </span>
+              </label>
+
+              {/* Confirm Password */}
+              <label className="relative mt-5 block">
+                <p className="mb-2 text-sm font-medium text-[#E8DCD2]">
+                  Confirm New Password{" "}
+                  <sup className="text-[#F47721]">*</sup>
+                </p>
+
+                <input
+                  required
+                  type={showConfirmPassword ? "text" : "password"}
+                  name="confirmPassword"
+                  value={confirmPassword}
+                  onChange={handleOnChange}
+                  placeholder="Confirm Password"
+                  className="w-full rounded-2xl border border-[#51463E] bg-[#29231F] px-4 py-3 pr-12 text-sm text-[#FFF7F0] outline-none transition-colors placeholder:text-[#8F8176] focus:border-[#F47721] focus:ring-2 focus:ring-[#F47721]/20 sm:text-base"
+                />
+
+                <span
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                  className="absolute right-4 top-[39px] z-10 cursor-pointer text-[#B9A99C] transition-colors hover:text-[#FF9A52]"
+                >
+                  {showConfirmPassword ? (
+                    <AiOutlineEyeInvisible fontSize={22} />
+                  ) : (
+                    <AiOutlineEye fontSize={22} />
+                  )}
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                className="mt-7 w-full rounded-2xl bg-[#F47721] px-4 py-3 font-semibold text-white transition-colors duration-200 hover:bg-[#E56513] active:bg-[#C45D1B]"
+              >
+                Reset Password
+              </button>
+            </form>
+
+            <div className="mt-6 border-t border-[#51463E] pt-5">
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-x-2 text-sm font-medium text-[#B9A99C] transition-colors hover:text-[#FF9A52] sm:text-base"
+              >
+                <BiArrowBack />
+                Back To Login
+              </Link>
+            </div>
           </div>
         </div>
       )}

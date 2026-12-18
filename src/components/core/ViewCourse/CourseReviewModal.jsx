@@ -1,3 +1,4 @@
+
 import { useEffect } from "react"
 import { useParams } from "react-router-dom"
 import { useForm } from "react-hook-form"
@@ -37,19 +38,13 @@ export default function CourseReviewModal({ setReviewModal }) {
 
   const courseRating = watch("courseRating")
 
-  // --------------------------------------------------
   // INITIAL VALUE
-  // --------------------------------------------------
-
   useEffect(() => {
     setValue("courseExperience", "")
     setValue("courseRating", 0)
   }, [setValue])
 
-  // --------------------------------------------------
   // RATING CHANGE
-  // --------------------------------------------------
-
   const ratingChanged = (newRating) => {
     setValue("courseRating", newRating, {
       shouldValidate: true,
@@ -57,39 +52,34 @@ export default function CourseReviewModal({ setReviewModal }) {
     })
   }
 
-  // --------------------------------------------------
   // SUBMIT REVIEW
-  // --------------------------------------------------
-
   const onSubmit = async (data) => {
-  const finalCourseId = courseId || courseEntireData?._id
+    const finalCourseId = courseId || courseEntireData?._id
 
-  console.log("COURSE ID =>", finalCourseId)
+    console.log("COURSE ID =>", finalCourseId)
 
-  if (!finalCourseId) {
-    console.error("Course ID not found")
-    return
+    if (!finalCourseId) {
+      console.error("Course ID not found")
+      return
+    }
+
+    try {
+      await createRating(
+        {
+          courseId: finalCourseId,
+          rating: Number(data.courseRating),
+          review: data.courseExperience,
+        },
+        token
+      )
+
+      setReviewModal(false)
+    } catch (error) {
+      console.error("CREATE REVIEW ERROR:", error)
+    }
   }
 
-  try {
-    await createRating(
-      {
-        courseId: finalCourseId,
-        rating: Number(data.courseRating),
-        review: data.courseExperience,
-      },
-      token
-    )
-
-    setReviewModal(false)
-  } catch (error) {
-    console.error("CREATE REVIEW ERROR:", error)
-  }
-}
-  // --------------------------------------------------
   // STAR LABEL
-  // --------------------------------------------------
-
   const getRatingText = () => {
     switch (courseRating) {
       case 1:
@@ -109,199 +99,100 @@ export default function CourseReviewModal({ setReviewModal }) {
 
   return (
     <div
-      className="
-        fixed inset-0 z-[1000]
-        flex min-h-screen items-center justify-center
-        overflow-y-auto
-        bg-black/70
-        px-4 py-8
-        backdrop-blur-md
-      "
+      className="fixed inset-0 z-[1000] flex min-h-screen items-center justify-center overflow-y-auto bg-black/70 px-3 py-5 backdrop-blur-sm sm:px-5 sm:py-8"
       onClick={() => setReviewModal(false)}
     >
-      {/* =================================================
-          MODAL
-      ================================================= */}
-
+      {/* Modal */}
       <div
-        className="
-          relative
-          w-full max-w-[580px]
-          overflow-hidden
-          rounded-2xl
-          border border-richblack-600
-          bg-richblack-800
-          shadow-[0_25px_100px_rgba(0,0,0,0.6)]
-        "
+        className="relative my-auto w-full max-w-[580px] overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27] shadow-[0_25px_100px_rgba(0,0,0,0.6)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* =================================================
-            TOP ACCENT
-        ================================================= */}
+        {/* Top Accent */}
+        <div className="h-1 w-full bg-[#F47721]" />
 
-        <div className="h-1 w-full bg-gradient-to-r from-yellow-50 via-yellow-100 to-yellow-50" />
-
-        {/* =================================================
-            HEADER
-        ================================================= */}
-
-        <div
-          className="
-            flex items-center justify-between
-            border-b border-richblack-600
-            bg-richblack-800
-            px-6 py-5
-          "
-        >
+        {/* Header */}
+        <div className="flex items-center justify-between gap-4 border-b border-[#51463E] px-5 py-5 sm:px-7">
           <div>
             <div className="flex items-center gap-2">
-              <FiStar className="text-yellow-50" />
+              <FiStar className="text-[#FF9A52]" />
 
-              <p
-                className="
-                  text-xs font-semibold
-                  uppercase tracking-[0.18em]
-                  text-yellow-50
-                "
-              >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF9A52]">
                 Course Feedback
               </p>
             </div>
 
-            <h2 className="mt-1 text-xl font-bold text-richblack-5">
+            <h2 className="mt-1 text-xl font-bold text-[#FFF7F0]">
               Add Review
             </h2>
           </div>
 
           {/* Close Button */}
-
           <button
             type="button"
             onClick={() => setReviewModal(false)}
-            className="
-              flex h-10 w-10
-              items-center justify-center
-              rounded-lg
-              border border-richblack-600
-              bg-richblack-700
-              text-richblack-300
-              transition-all duration-200
-              hover:border-pink-300/40
-              hover:bg-pink-300/10
-              hover:text-pink-200
-            "
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#51463E] bg-[#29231F] text-[#B9A99C] transition-colors duration-200 hover:border-[#F47721] hover:text-[#FF9A52]"
             aria-label="Close review modal"
           >
             <RxCross2 className="text-xl" />
           </button>
         </div>
 
-        {/* =================================================
-            BODY
-        ================================================= */}
-
-        <div className="px-6 py-7">
-          {/* =================================================
-              USER PROFILE
-          ================================================= */}
-
-          <div
-            className="
-              flex items-center gap-4
-              rounded-xl
-              border border-richblack-600
-              bg-richblack-900/50
-              p-4
-            "
-          >
+        {/* Body */}
+        <div className="px-5 py-6 sm:px-7 sm:py-7">
+          {/* User Profile */}
+          <div className="flex min-w-0 items-center gap-4 rounded-2xl border border-[#51463E] bg-[#29231F] p-4">
             <img
               src={user?.image}
               alt={`${user?.firstName || "User"} profile`}
-              className="
-                h-12 w-12
-                rounded-full
-                border-2 border-richblack-500
-                object-cover
-              "
+              className="h-12 w-12 shrink-0 rounded-full border-2 border-[#F47721] object-cover"
             />
 
             <div className="min-w-0">
-              <p className="truncate font-semibold text-richblack-5">
+              <p className="truncate font-semibold text-[#FFF7F0]">
                 {user?.firstName} {user?.lastName}
               </p>
 
-              <p className="mt-0.5 text-xs text-richblack-400">
+              <p className="mt-0.5 text-xs text-[#B9A99C]">
                 Your review will be posted publicly
               </p>
             </div>
           </div>
 
-          {/* =================================================
-              FORM
-          ================================================= */}
-
+          {/* Form */}
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="mt-7"
           >
-            {/* =================================================
-                RATING
-            ================================================= */}
-
-            <div
-              className="
-                rounded-xl
-                border border-richblack-600
-                bg-richblack-900/40
-                p-5
-              "
-            >
-              {/* Heading */}
-
+            {/* Rating */}
+            <div className="rounded-2xl border border-[#51463E] bg-[#29231F] p-4 sm:p-5">
               <div className="flex items-center gap-2">
-                <FiStar className="text-yellow-50" />
+                <FiStar className="text-[#FF9A52]" />
 
-                <p className="text-sm font-semibold text-richblack-5">
+                <p className="text-sm font-semibold text-[#FFF7F0]">
                   How would you rate this course?
                 </p>
               </div>
 
               {/* Stars */}
-
               <div className="mt-5 flex flex-col items-center">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 sm:gap-2">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => ratingChanged(star)}
-                      className="
-                        rounded-md
-                        p-1
-                        transition-all duration-200
-                        hover:scale-110
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-yellow-50/50
-                      "
+                      className="rounded-2xl p-1 transition-transform duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#F47721]/50"
                       aria-label={`Rate ${star} out of 5`}
                     >
                       {courseRating >= star ? (
                         <TiStarFullOutline
-                          size={38}
-                          className="
-                            text-yellow-50
-                            drop-shadow-[0_0_8px_rgba(255,214,10,0.35)]
-                          "
+                          size={34}
+                          className="text-[#F47721] drop-shadow-[0_0_8px_rgba(244,119,33,0.3)] sm:text-[38px]"
                         />
                       ) : (
                         <TiStarOutline
-                          size={38}
-                          className="
-                            text-richblack-300
-                            transition-colors duration-200
-                            hover:text-yellow-50
-                          "
+                          size={34}
+                          className="text-[#756B63] transition-colors duration-200 hover:text-[#FF9A52] sm:text-[38px]"
                         />
                       )}
                     </button>
@@ -309,22 +200,18 @@ export default function CourseReviewModal({ setReviewModal }) {
                 </div>
 
                 {/* Rating Text */}
-
                 <div className="mt-3 text-center">
                   <p
-                    className={`
-                      text-sm font-semibold
-                      ${
-                        courseRating
-                          ? "text-yellow-50"
-                          : "text-richblack-400"
-                      }
-                    `}
+                    className={`text-sm font-semibold ${
+                      courseRating
+                        ? "text-[#FF9A52]"
+                        : "text-[#B9A99C]"
+                    }`}
                   >
                     {getRatingText()}
                   </p>
 
-                  <p className="mt-1 text-xs text-richblack-400">
+                  <p className="mt-1 text-xs text-[#8F8176]">
                     {courseRating
                       ? `${courseRating} out of 5 stars`
                       : "Click a star to rate this course"}
@@ -333,7 +220,6 @@ export default function CourseReviewModal({ setReviewModal }) {
               </div>
 
               {/* Hidden Rating Field */}
-
               <input
                 type="hidden"
                 {...register("courseRating", {
@@ -344,31 +230,21 @@ export default function CourseReviewModal({ setReviewModal }) {
               />
 
               {/* Rating Error */}
-
               {errors.courseRating && (
-                <p className="mt-3 text-center text-xs text-pink-200">
+                <p className="mt-3 text-center text-xs text-red-300">
                   {errors.courseRating.message}
                 </p>
               )}
             </div>
 
-            {/* =================================================
-                EXPERIENCE
-            ================================================= */}
-
+            {/* Experience */}
             <div className="mt-5">
               <label
                 htmlFor="courseExperience"
-                className="
-                  mb-2 block
-                  text-sm font-semibold
-                  text-richblack-5
-                "
+                className="mb-2 block text-sm font-semibold text-[#FFF7F0]"
               >
                 Share your experience
-                <sup className="ml-1 text-pink-200">
-                  *
-                </sup>
+                <sup className="ml-1 text-[#FF9A52]">*</sup>
               </label>
 
               <textarea
@@ -382,80 +258,35 @@ export default function CourseReviewModal({ setReviewModal }) {
                       "Review must contain at least 5 characters",
                   },
                 })}
-                className="
-                  min-h-[140px]
-                  w-full
-                  resize-none
-                  rounded-xl
-                  border border-richblack-600
-                  bg-richblack-900
-                  px-4 py-3
-                  text-sm
-                  leading-6
-                  text-richblack-5
-                  outline-none
-                  placeholder:text-richblack-500
-                  transition-all duration-200
-                  focus:border-yellow-50
-                  focus:ring-1
-                  focus:ring-yellow-50/30
-                "
+                className="min-h-[140px] w-full resize-none rounded-2xl border border-[#51463E] bg-[#29231F] px-4 py-3 text-sm leading-6 text-[#FFF7F0] outline-none placeholder:text-[#8F8176] transition-colors duration-200 focus:border-[#F47721] focus:ring-1 focus:ring-[#F47721]/30"
               />
 
-              {/* Character hint */}
-
-              <div className="mt-2 flex items-center justify-between">
-                <p className="text-xs text-richblack-500">
+              {/* Character Hint */}
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-[#8F8176]">
                   Minimum 5 characters
                 </p>
 
                 {errors.courseExperience && (
-                  <p className="text-xs text-pink-200">
+                  <p className="text-xs text-red-300">
                     {errors.courseExperience.message}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* =================================================
-                BUTTONS
-            ================================================= */}
-
-            <div
-              className="
-                mt-7
-                flex flex-col-reverse
-                gap-3
-                sm:flex-row
-                sm:justify-end
-              "
-            >
+            {/* Buttons */}
+            <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               {/* Cancel */}
-
               <button
                 type="button"
                 onClick={() => setReviewModal(false)}
-                className="
-                  flex
-                  items-center
-                  justify-center
-                  rounded-xl
-                  border border-richblack-600
-                  bg-richblack-700
-                  px-5 py-3
-                  text-sm font-semibold
-                  text-richblack-200
-                  transition-all duration-200
-                  hover:border-richblack-500
-                  hover:bg-richblack-600
-                  hover:text-white
-                "
+                className="flex items-center justify-center rounded-2xl border border-[#51463E] bg-[#29231F] px-5 py-3 text-sm font-semibold text-[#E8DCD2] transition-colors duration-200 hover:border-[#756B63] hover:bg-[#40372F]"
               >
                 Cancel
               </button>
 
               {/* Save */}
-
               <IconBtn
                 type="submit"
                 disabled={isSubmitting}
@@ -464,38 +295,15 @@ export default function CourseReviewModal({ setReviewModal }) {
                     ? "Saving..."
                     : "Save Review"
                 }
-                customClasses="
-                  flex
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-xl
-                  px-6
-                  py-3
-                  text-sm
-                  font-semibold
-                "
+                customClasses="flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold"
               />
             </div>
           </form>
         </div>
 
-        {/*
-            FOOTER
-        ================================================= */}
-
-        <div
-          className="
-            flex items-center justify-center
-            gap-2
-            border-t border-richblack-700
-            bg-richblack-900/40
-            px-6 py-3
-            text-[10px]
-            text-richblack-500
-          "
-        >
-          <FiSend />
+        {/* Footer */}
+        <div className="flex flex-wrap items-center justify-center gap-2 border-t border-[#51463E] bg-[#29231F] px-4 py-3 text-center text-[10px] text-[#8F8176] sm:px-6">
+          <FiSend className="shrink-0 text-[#FF9A52]" />
 
           <span>
             Your feedback helps other students choose better courses

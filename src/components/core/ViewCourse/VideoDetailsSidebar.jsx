@@ -1,11 +1,10 @@
+
 import { useEffect, useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 import { IoIosArrowBack } from "react-icons/io"
 import { FiCheckCircle, FiPlayCircle, FiStar } from "react-icons/fi"
 import { useSelector } from "react-redux"
 import { useLocation, useNavigate, useParams } from "react-router-dom"
-
-import IconBtn from "../../common/IconBtn"
 
 export default function VideoDetailsSidebar({ setReviewModal }) {
   const [activeStatus, setActiveStatus] = useState("")
@@ -23,9 +22,7 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
     completedLectures,
   } = useSelector((state) => state.viewCourse)
 
-  // =========================================================
   // SET ACTIVE SECTION & SUBSECTION
-  // =========================================================
   useEffect(() => {
     if (!courseSectionData || courseSectionData.length === 0) {
       return
@@ -59,9 +56,7 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
     location.pathname,
   ])
 
-  // =========================================================
   // CALCULATE PROGRESS
-  // =========================================================
   const completedCount = completedLectures?.length || 0
   const totalLectures = totalNoOfLectures || 0
 
@@ -71,31 +66,18 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
       : 0
 
   return (
-    <aside className="flex h-[calc(100vh-3.5rem)] w-[320px] max-w-[350px] flex-col border-r border-richblack-700 bg-richblack-900 shadow-2xl">
-
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
-      <div className="border-b border-richblack-700 bg-richblack-800 px-5 py-5">
-
+    <aside className="flex h-[calc(100vh-3.5rem)] w-full min-w-0 max-w-[350px] flex-col border-r border-[#51463E] bg-[#29231F] shadow-xl">
+      {/* HEADER */}
+      <div className="border-b border-[#51463E] bg-[#352D27] px-4 py-5 sm:px-5">
         {/* Top Actions */}
         <div className="flex items-center justify-between gap-3">
-
           {/* Back Button */}
           <button
             type="button"
             onClick={() => {
               navigate("/dashboard/enrolled-courses")
             }}
-            className="
-              flex h-10 w-10 items-center justify-center
-              rounded-xl border border-richblack-600
-              bg-richblack-700 text-richblack-100
-              transition-all duration-200
-              hover:-translate-x-0.5
-              hover:border-richblack-400
-              hover:bg-richblack-600
-            "
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#51463E] bg-[#29231F] text-[#E8DCD2] transition-colors duration-200 hover:border-[#F47721] hover:text-[#FF9A52]"
             title="Back to enrolled courses"
           >
             <IoIosArrowBack size={22} />
@@ -105,15 +87,7 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
           <button
             type="button"
             onClick={() => setReviewModal(true)}
-            className="
-              flex items-center gap-2
-              rounded-xl border border-yellow-50/20
-              bg-yellow-50/10 px-3 py-2
-              text-xs font-semibold text-yellow-50
-              transition-all duration-200
-              hover:border-yellow-50/40
-              hover:bg-yellow-50/15
-            "
+            className="flex items-center gap-2 rounded-2xl border border-[#F47721]/40 bg-[#F47721]/10 px-3 py-2 text-xs font-semibold text-[#FF9A52] transition-colors duration-200 hover:bg-[#F47721]/20"
           >
             <FiStar />
             Add Review
@@ -122,32 +96,30 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
 
         {/* Course Information */}
         <div className="mt-6">
-
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-yellow-50">
+          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FF9A52]">
             Course
           </p>
 
-          <h2 className="line-clamp-2 text-lg font-bold leading-6 text-richblack-5">
+          <h2 className="line-clamp-2 text-lg font-bold leading-6 text-[#FFF7F0]">
             {courseEntireData?.courseName}
           </h2>
 
           {/* Progress */}
           <div className="mt-5">
-
             <div className="mb-2 flex items-center justify-between text-xs">
-              <span className="text-richblack-300">
+              <span className="text-[#B9A99C]">
                 Course Progress
               </span>
 
-              <span className="font-semibold text-richblack-100">
+              <span className="font-semibold text-[#FFF7F0]">
                 {completedCount}/{totalLectures}
               </span>
             </div>
 
             {/* Progress Bar */}
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-richblack-600">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#51463E]">
               <div
-                className="h-full rounded-full bg-yellow-50 transition-all duration-500"
+                className="h-full rounded-full bg-[#F47721] transition-all duration-500"
                 style={{
                   width: `${progress}%`,
                 }}
@@ -155,12 +127,12 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
             </div>
 
             <div className="mt-2 flex items-center justify-between">
-              <span className="text-[11px] text-richblack-500">
+              <span className="text-[11px] text-[#8F8176]">
                 {progress}% completed
               </span>
 
               {progress === 100 && (
-                <span className="flex items-center gap-1 text-[11px] font-semibold text-green-300">
+                <span className="flex items-center gap-1 text-[11px] font-semibold text-green-400">
                   <FiCheckCircle />
                   Completed
                 </span>
@@ -170,23 +142,18 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
         </div>
       </div>
 
-      {/* =====================================================
-          COURSE CONTENT
-      ===================================================== */}
-      <div className="flex-1 overflow-y-auto">
-
+      {/* COURSE CONTENT */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
         {/* Content Header */}
-        <div className="sticky top-0 z-10 border-b border-richblack-700 bg-richblack-900/95 px-5 py-3 backdrop-blur">
-          <p className="text-xs font-semibold uppercase tracking-wider text-richblack-400">
+        <div className="sticky top-0 z-10 border-b border-[#51463E] bg-[#29231F]/95 px-4 py-3 backdrop-blur sm:px-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#B9A99C]">
             Course Content
           </p>
         </div>
 
         {/* Sections */}
         <div className="pb-6">
-
           {courseSectionData?.map((course, index) => {
-
             const isActiveSection =
               activeStatus === course?._id
 
@@ -199,12 +166,9 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
             return (
               <div
                 key={course?._id || index}
-                className="border-b border-richblack-700/60"
+                className="border-b border-[#51463E]/60"
               >
-
-                {/* =================================================
-                    SECTION HEADER
-                ================================================= */}
+                {/* SECTION HEADER */}
                 <button
                   type="button"
                   onClick={() => {
@@ -212,34 +176,22 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
                       isActiveSection ? "" : course?._id
                     )
                   }}
-                  className={`
-                    flex w-full items-center justify-between
-                    px-5 py-4 text-left
-                    transition-all duration-200
-                    ${
-                      isActiveSection
-                        ? "bg-richblack-800"
-                        : "bg-richblack-900 hover:bg-richblack-800/70"
-                    }
-                  `}
+                  className={`flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition-colors duration-200 sm:px-5 ${
+                    isActiveSection
+                      ? "bg-[#352D27]"
+                      : "bg-[#29231F] hover:bg-[#352D27]"
+                  }`}
                 >
-
                   <div className="flex min-w-0 items-center gap-3">
-
                     {/* Section Number */}
                     <div
-                      className={`
-                        flex h-8 w-8 shrink-0
-                        items-center justify-center
-                        rounded-lg text-xs font-bold
-                        ${
-                          sectionCompleted
-                            ? "bg-green-400/10 text-green-300"
-                            : isActiveSection
-                            ? "bg-yellow-50/10 text-yellow-50"
-                            : "bg-richblack-700 text-richblack-300"
-                        }
-                      `}
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl text-xs font-bold ${
+                        sectionCompleted
+                          ? "bg-green-400/10 text-green-400"
+                          : isActiveSection
+                          ? "bg-[#F47721]/15 text-[#FF9A52]"
+                          : "bg-[#352D27] text-[#B9A99C]"
+                      }`}
                     >
                       {sectionCompleted ? (
                         <FiCheckCircle />
@@ -250,11 +202,11 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
 
                     {/* Section Name */}
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-richblack-100">
+                      <p className="truncate text-sm font-semibold text-[#FFF7F0]">
                         {course?.sectionName}
                       </p>
 
-                      <p className="mt-0.5 text-[10px] text-richblack-500">
+                      <p className="mt-0.5 text-[10px] text-[#8F8176]">
                         {course?.subSection?.length || 0}{" "}
                         {course?.subSection?.length === 1
                           ? "lecture"
@@ -265,29 +217,20 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
 
                   {/* Arrow */}
                   <span
-                    className={`
-                      ml-3 shrink-0
-                      text-richblack-300
-                      transition-transform duration-300
-                      ${
-                        isActiveSection
-                          ? "rotate-180 text-yellow-50"
-                          : "rotate-0"
-                      }
-                    `}
+                    className={`ml-3 shrink-0 transition-transform duration-300 ${
+                      isActiveSection
+                        ? "rotate-180 text-[#FF9A52]"
+                        : "rotate-0 text-[#B9A99C]"
+                    }`}
                   >
                     <BsChevronDown size={15} />
                   </span>
                 </button>
 
-                {/* =================================================
-                    SUBSECTIONS
-                ================================================= */}
+                {/* SUBSECTIONS */}
                 {isActiveSection && (
-                  <div className="bg-richblack-900/70 px-3 pb-3">
-
+                  <div className="bg-[#29231F] px-3 pb-3">
                     {course?.subSection?.map((topic, i) => {
-
                       const isActive =
                         videoBarActive === topic?._id
 
@@ -305,39 +248,28 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
 
                             setVideoBarActive(topic?._id)
                           }}
-                          className={`
-                            group flex w-full items-center
-                            gap-3 rounded-xl px-3 py-3
-                            text-left transition-all duration-200
-                            ${
-                              isActive
-                                ? "bg-yellow-50 text-richblack-900 shadow-lg"
-                                : "text-richblack-200 hover:bg-richblack-800 hover:text-white"
-                            }
-                          `}
+                          className={`group flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors duration-200 ${
+                            isActive
+                              ? "bg-[#F47721] text-white shadow-md"
+                              : "text-[#E8DCD2] hover:bg-[#352D27] hover:text-[#FFF7F0]"
+                          }`}
                         >
-
                           {/* Status Icon */}
                           <div
-                            className={`
-                              flex h-8 w-8 shrink-0
-                              items-center justify-center
-                              rounded-lg
-                              ${
-                                isActive
-                                  ? "bg-richblack-900/10"
-                                  : isCompleted
-                                  ? "bg-green-400/10"
-                                  : "bg-richblack-800"
-                              }
-                            `}
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl ${
+                              isActive
+                                ? "bg-white/15"
+                                : isCompleted
+                                ? "bg-green-400/10"
+                                : "bg-[#352D27]"
+                            }`}
                           >
                             {isCompleted ? (
                               <FiCheckCircle
                                 className={
                                   isActive
-                                    ? "text-richblack-900"
-                                    : "text-green-300"
+                                    ? "text-white"
+                                    : "text-green-400"
                                 }
                                 size={15}
                               />
@@ -345,8 +277,8 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
                               <FiPlayCircle
                                 className={
                                   isActive
-                                    ? "text-richblack-900"
-                                    : "text-richblack-400 group-hover:text-yellow-50"
+                                    ? "text-white"
+                                    : "text-[#B9A99C] group-hover:text-[#FF9A52]"
                                 }
                                 size={15}
                               />
@@ -355,22 +287,17 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
 
                           {/* Lecture Info */}
                           <div className="min-w-0 flex-1">
-
                             <p className="truncate text-xs font-semibold">
                               {topic?.title}
                             </p>
 
                             <div className="mt-1 flex items-center gap-2">
-
                               <span
-                                className={`
-                                  text-[10px]
-                                  ${
-                                    isActive
-                                      ? "text-richblack-700"
-                                      : "text-richblack-500"
-                                  }
-                                `}
+                                className={`text-[10px] ${
+                                  isActive
+                                    ? "text-white/80"
+                                    : "text-[#8F8176]"
+                                }`}
                               >
                                 Lecture {i + 1}
                               </span>
@@ -380,22 +307,19 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
                                   <span
                                     className={
                                       isActive
-                                        ? "text-richblack-500"
-                                        : "text-richblack-700"
+                                        ? "text-white/60"
+                                        : "text-[#51463E]"
                                     }
                                   >
                                     •
                                   </span>
 
                                   <span
-                                    className={`
-                                      text-[10px]
-                                      ${
-                                        isActive
-                                          ? "text-richblack-700"
-                                          : "text-richblack-500"
-                                      }
-                                    `}
+                                    className={`text-[10px] ${
+                                      isActive
+                                        ? "text-white/80"
+                                        : "text-[#8F8176]"
+                                    }`}
                                   >
                                     {topic.timeDuration}
                                   </span>
@@ -406,7 +330,7 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
 
                           {/* Active Indicator */}
                           {isActive && (
-                            <div className="h-2 w-2 shrink-0 rounded-full bg-richblack-900" />
+                            <div className="h-2 w-2 shrink-0 rounded-full bg-white" />
                           )}
                         </button>
                       )
@@ -419,25 +343,20 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
         </div>
       </div>
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
-      <div className="border-t border-richblack-700 bg-richblack-800 px-5 py-3">
-
+      {/* FOOTER */}
+      <div className="border-t border-[#51463E] bg-[#352D27] px-4 py-3 sm:px-5">
         <div className="flex items-center justify-between">
-
           <div className="flex items-center gap-2">
             <div className="h-2 w-2 rounded-full bg-green-400" />
 
-            <span className="text-[10px] font-medium text-richblack-400">
+            <span className="text-[10px] font-medium text-[#B9A99C]">
               Learning Progress
             </span>
           </div>
 
-          <span className="text-[10px] font-semibold text-richblack-300">
+          <span className="text-[10px] font-semibold text-[#FF9A52]">
             {progress}%
           </span>
-
         </div>
       </div>
     </aside>

@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
@@ -8,6 +9,7 @@ import {
   FiArrowUpRight,
   FiPlus,
   FiBarChart2,
+  FiSun,
 } from "react-icons/fi";
 
 import { fetchInstructorCourses } from "../../../../services/operations/courseDetailsAPI";
@@ -52,32 +54,26 @@ export default function Instructor() {
     }
   }, [token]);
 
-  // =========================
   // TOTAL INCOME
-  // =========================
   const totalAmount = instructorData.reduce(
     (acc, curr) => acc + Number(curr?.totalAmountGenerated || 0),
     0
   );
 
-  // =========================
   // TOTAL STUDENTS
-  // =========================
   const totalStudents = instructorData.reduce(
     (acc, curr) => acc + Number(curr?.totalStudentsEnrolled || 0),
     0
   );
 
-  // =========================
   // LOADING
-  // =========================
   if (loading) {
     return (
-      <div className="flex min-h-[500px] items-center justify-center">
+      <div className="flex min-h-[500px] items-center justify-center bg-[#FFF7F0]">
         <div className="flex flex-col items-center gap-4">
           <div className="spinner"></div>
 
-          <p className="text-sm text-richblack-300">
+          <p className="text-sm text-[#756B63]">
             Loading your dashboard...
           </p>
         </div>
@@ -86,373 +82,299 @@ export default function Instructor() {
   }
 
   return (
-    <div className="w-full">
+    <div className="min-h-screen w-full bg-[#FFF7F0] px-3 py-5 sm:px-5 sm:py-7 lg:px-8">
+      <div className="mx-auto w-full max-w-[1400px]">
 
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        {/* HEADER */}
+        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#C45D1B] sm:text-sm">
+              Instructor Dashboard
+            </p>
 
-        <div>
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider text-richblack-400">
-            Instructor Dashboard
-          </p>
+            <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold text-[#29231F] sm:text-3xl lg:text-4xl">
+              Hi {user?.firstName || "Instructor"}
+              <FiSun className="text-[#F47721]" size={26} />
+            </h1>
 
-          <h1 className="text-3xl font-bold text-richblack-5 sm:text-4xl">
-            Hi {user?.firstName || "Instructor"}{" "}
-            <span className="inline-block">👋</span>
-          </h1>
-
-          <p className="mt-2 text-sm text-richblack-300 sm:text-base">
-            Let's start something new and inspire your students.
-          </p>
-        </div>
-
-        <Link
-          to="/dashboard/add-course"
-          className="group flex w-fit items-center gap-2 rounded-lg bg-yellow-50 px-4 py-2.5 text-sm font-bold text-richblack-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-yellow-100"
-        >
-          <FiPlus className="text-lg" />
-          Create Course
-        </Link>
-
-      </div>
-
-      {/* =====================================================
-          NO COURSES
-      ===================================================== */}
-      {courses.length === 0 ? (
-        <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-richblack-700 bg-richblack-800 px-6 text-center shadow-sm">
-
-          <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-richblack-700">
-            <FiBookOpen className="text-3xl text-yellow-50" />
+            <p className="mt-2 text-sm leading-relaxed text-[#756B63] sm:text-base">
+              Let's start something new and inspire your students.
+            </p>
           </div>
-
-          <h2 className="text-2xl font-bold text-richblack-5">
-            No courses yet
-          </h2>
-
-          <p className="mt-2 max-w-md text-sm leading-6 text-richblack-300">
-            You haven't created any courses yet. Start creating your first
-            course and share your knowledge with students.
-          </p>
 
           <Link
             to="/dashboard/add-course"
-            className="mt-6 flex items-center gap-2 rounded-lg bg-yellow-50 px-5 py-3 text-sm font-bold text-richblack-900 transition-all hover:bg-yellow-100"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F47721] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#E56513] sm:w-fit"
           >
-            <FiPlus />
-            Create Your First Course
+            <FiPlus size={18} />
+            Create Course
           </Link>
-
         </div>
-      ) : (
-        <>
-          {/* =====================================================
-              STAT CARDS
-          ===================================================== */}
-          <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
-            {/* Courses */}
-            <div className="group rounded-xl border border-richblack-700 bg-richblack-800 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-richblack-500">
-
-              <div className="flex items-start justify-between">
-
-                <div>
-                  <p className="text-sm text-richblack-300">
-                    Total Courses
-                  </p>
-
-                  <p className="mt-2 text-3xl font-bold text-richblack-5">
-                    {courses.length}
-                  </p>
-                </div>
-
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-500/10">
-                  <FiBookOpen className="text-xl text-blue-400" />
-                </div>
-
-              </div>
-
-              <div className="mt-4 flex items-center gap-2 text-xs text-richblack-400">
-                <span className="text-green-400">
-                  Active
-                </span>
-                <span>•</span>
-                <span>Your published content</span>
-              </div>
-
+        {/* NO COURSES */}
+        {courses.length === 0 ? (
+          <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-[#51463E] bg-[#352D27] px-5 py-12 text-center shadow-lg sm:px-8">
+            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#29231F]">
+              <FiBookOpen className="text-3xl text-[#FF9A52]" />
             </div>
 
-            {/* Students */}
-            <div className="group rounded-xl border border-richblack-700 bg-richblack-800 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-richblack-500">
+            <h2 className="text-2xl font-bold text-[#FFF7F0]">
+              No courses yet
+            </h2>
 
-              <div className="flex items-start justify-between">
+            <p className="mt-3 max-w-md text-sm leading-6 text-[#B9A99C]">
+              You haven't created any courses yet. Start creating your first
+              course and share your knowledge with students.
+            </p>
 
-                <div>
-                  <p className="text-sm text-richblack-300">
-                    Total Students
-                  </p>
-
-                  <p className="mt-2 text-3xl font-bold text-richblack-5">
-                    {totalStudents}
-                  </p>
-                </div>
-
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-green-500/10">
-                  <FiUsers className="text-xl text-green-400" />
-                </div>
-
-              </div>
-
-              <div className="mt-4 flex items-center gap-2 text-xs text-richblack-400">
-                <span className="text-green-400">
-                  Growing
-                </span>
-                <span>•</span>
-                <span>Across your courses</span>
-              </div>
-
-            </div>
-
-            {/* Income */}
-            <div className="group rounded-xl border border-richblack-700 bg-richblack-800 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-richblack-500">
-
-              <div className="flex items-start justify-between">
-
-                <div>
-                  <p className="text-sm text-richblack-300">
-                    Total Income
-                  </p>
-
-                  <p className="mt-2 text-3xl font-bold text-richblack-5">
-                    Rs. {totalAmount.toLocaleString("en-IN")}
-                  </p>
-                </div>
-
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-yellow-500/10">
-                  <FiDollarSign className="text-xl text-yellow-50" />
-                </div>
-
-              </div>
-
-              <div className="mt-4 flex items-center gap-2 text-xs text-richblack-400">
-                <span className="text-yellow-50">
-                  Revenue
-                </span>
-                <span>•</span>
-                <span>Total earnings</span>
-              </div>
-
-            </div>
-
+            <Link
+              to="/dashboard/add-course"
+              className="mt-7 flex items-center justify-center gap-2 rounded-2xl bg-[#F47721] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#E56513]"
+            >
+              <FiPlus size={18} />
+              Create Your First Course
+            </Link>
           </div>
+        ) : (
+          <>
+            {/* STAT CARDS */}
+            <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
-          {/* =====================================================
-              ANALYTICS + STATISTICS
-          ===================================================== */}
-          <div className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+              {/* COURSES */}
+              <div className="group rounded-2xl border border-[#51463E] bg-[#352D27] p-5 transition-colors duration-200 hover:border-[#F47721]">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm text-[#B9A99C]">
+                      Total Courses
+                    </p>
 
-            {/* Chart */}
-            <div className="min-w-0 overflow-hidden rounded-2xl border border-richblack-700 bg-richblack-800">
-
-              <div className="flex items-center justify-between border-b border-richblack-700 px-5 py-4">
-
-                <div className="flex items-center gap-3">
-
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-richblack-700">
-                    <FiBarChart2 className="text-lg text-yellow-50" />
+                    <p className="mt-3 text-3xl font-bold text-[#FFF7F0]">
+                      {courses.length}
+                    </p>
                   </div>
 
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#29231F]">
+                    <FiBookOpen className="text-xl text-[#FF9A52]" />
+                  </div>
+                </div>
+
+                <p className="mt-5 text-xs text-[#B9A99C]">
+                  Your published content
+                </p>
+              </div>
+
+              {/* STUDENTS */}
+              <div className="group rounded-2xl border border-[#51463E] bg-[#352D27] p-5 transition-colors duration-200 hover:border-[#F47721]">
+                <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-richblack-400">
+                    <p className="text-sm text-[#B9A99C]">
+                      Total Students
+                    </p>
+
+                    <p className="mt-3 text-3xl font-bold text-[#FFF7F0]">
+                      {totalStudents}
+                    </p>
+                  </div>
+
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#29231F]">
+                    <FiUsers className="text-xl text-[#FF9A52]" />
+                  </div>
+                </div>
+
+                <p className="mt-5 text-xs text-[#B9A99C]">
+                  Across your courses
+                </p>
+              </div>
+
+              {/* INCOME */}
+              <div className="group rounded-2xl border border-[#51463E] bg-[#352D27] p-5 transition-colors duration-200 hover:border-[#F47721] sm:col-span-2 xl:col-span-1">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm text-[#B9A99C]">
+                      Total Income
+                    </p>
+
+                    <p className="mt-3 break-words text-2xl font-bold text-[#FFF7F0] sm:text-3xl">
+                      Rs. {totalAmount.toLocaleString("en-IN")}
+                    </p>
+                  </div>
+
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#29231F]">
+                    <FiDollarSign className="text-xl text-[#FF9A52]" />
+                  </div>
+                </div>
+
+                <p className="mt-5 text-xs text-[#B9A99C]">
+                  Total earnings
+                </p>
+              </div>
+            </div>
+
+            {/* ANALYTICS + STATISTICS */}
+            <div className="mb-6 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
+
+              {/* CHART */}
+              <div className="min-w-0 overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27]">
+                <div className="flex items-center gap-3 border-b border-[#51463E] px-4 py-4 sm:px-5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#29231F]">
+                    <FiBarChart2 className="text-xl text-[#FF9A52]" />
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium uppercase tracking-wider text-[#B9A99C]">
                       Analytics
                     </p>
 
-                    <h2 className="text-base font-bold text-richblack-5">
+                    <h2 className="mt-1 text-base font-bold text-[#FFF7F0] sm:text-lg">
                       Course Performance
                     </h2>
                   </div>
-
                 </div>
 
-              </div>
+                <div className="min-h-[350px] p-3 sm:p-6">
+                  {totalAmount > 0 || totalStudents > 0 ? (
+                    <InstructorChart courses={instructorData} />
+                  ) : (
+                    <div className="flex h-[300px] flex-col items-center justify-center text-center">
+                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#29231F]">
+                        <FiBarChart2 className="text-2xl text-[#FF9A52]" />
+                      </div>
 
-              <div className="min-h-[350px] p-4 sm:p-6">
+                      <p className="text-lg font-bold text-[#FFF7F0]">
+                        Not enough data
+                      </p>
 
-                {totalAmount > 0 || totalStudents > 0 ? (
-                  <InstructorChart courses={instructorData} />
-                ) : (
-                  <div className="flex h-[300px] flex-col items-center justify-center text-center">
-
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-richblack-700">
-                      <FiBarChart2 className="text-2xl text-richblack-300" />
+                      <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#B9A99C]">
+                        More student enrollments and course activity are
+                        required to visualize your performance.
+                      </p>
                     </div>
-
-                    <p className="text-lg font-bold text-richblack-5">
-                      Not enough data
-                    </p>
-
-                    <p className="mt-2 max-w-sm text-sm text-richblack-400">
-                      More student enrollments and course activity are
-                      required to visualize your performance.
-                    </p>
-
-                  </div>
-                )}
-
+                  )}
+                </div>
               </div>
 
+              {/* STATISTICS */}
+              <div className="rounded-2xl border border-[#51463E] bg-[#352D27] p-5 sm:p-6">
+                <div className="mb-6 flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#29231F]">
+                    <FiBarChart2 className="text-xl text-[#FF9A52]" />
+                  </div>
+
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-[#B9A99C]">
+                      Overview
+                    </p>
+
+                    <h2 className="mt-1 text-lg font-bold text-[#FFF7F0]">
+                      Statistics
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="space-y-5">
+                  <div className="border-b border-[#51463E] pb-5">
+                    <p className="text-sm text-[#B9A99C]">
+                      Total Courses
+                    </p>
+
+                    <p className="mt-2 text-2xl font-bold text-[#FFF7F0]">
+                      {courses.length}
+                    </p>
+                  </div>
+
+                  <div className="border-b border-[#51463E] pb-5">
+                    <p className="text-sm text-[#B9A99C]">
+                      Total Students
+                    </p>
+
+                    <p className="mt-2 text-2xl font-bold text-[#FFF7F0]">
+                      {totalStudents}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-[#B9A99C]">
+                      Total Income
+                    </p>
+
+                    <p className="mt-2 break-words text-2xl font-bold text-[#FF9A52]">
+                      Rs. {totalAmount.toLocaleString("en-IN")}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Statistics */}
-            <div className="rounded-2xl border border-richblack-700 bg-richblack-800 p-5">
-
-              <div className="mb-6 flex items-center gap-3">
-
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-yellow-500/10">
-                  <FiBarChart2 className="text-lg text-yellow-50" />
-                </div>
-
+            {/* YOUR COURSES */}
+            <div className="rounded-2xl border border-[#51463E] bg-[#352D27] p-4 sm:p-6">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-richblack-400">
-                    Overview
+                  <p className="text-xs font-medium uppercase tracking-wider text-[#B9A99C]">
+                    Learning Content
                   </p>
 
-                  <h2 className="text-base font-bold text-richblack-5">
-                    Statistics
+                  <h2 className="mt-1 text-xl font-bold text-[#FFF7F0] sm:text-2xl">
+                    Your Courses
                   </h2>
                 </div>
 
+                <Link
+                  to="/dashboard/my-courses"
+                  className="group flex items-center gap-1 text-sm font-semibold text-[#FF9A52] transition-colors hover:text-[#FFF7F0]"
+                >
+                  View All
+                  <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
               </div>
 
-              <div className="space-y-5">
+              {/* COURSES GRID */}
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {courses.slice(0, 3).map((course) => {
+                  const studentCount =
+                    course?.studentsEnroled?.length ??
+                    course?.studentsEnrolled?.length ??
+                    0;
 
-                <div className="border-b border-richblack-700 pb-5">
-                  <p className="text-sm text-richblack-400">
-                    Total Courses
-                  </p>
-
-                  <p className="mt-1 text-2xl font-bold text-richblack-5">
-                    {courses.length}
-                  </p>
-                </div>
-
-                <div className="border-b border-richblack-700 pb-5">
-                  <p className="text-sm text-richblack-400">
-                    Total Students
-                  </p>
-
-                  <p className="mt-1 text-2xl font-bold text-richblack-5">
-                    {totalStudents}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-sm text-richblack-400">
-                    Total Income
-                  </p>
-
-                  <p className="mt-1 break-words text-2xl font-bold text-yellow-50">
-                    Rs. {totalAmount.toLocaleString("en-IN")}
-                  </p>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* =====================================================
-              YOUR COURSES
-          ===================================================== */}
-          <div className="rounded-2xl border border-richblack-700 bg-richblack-800 p-5 sm:p-6">
-
-            {/* Header */}
-            <div className="mb-6 flex items-center justify-between">
-
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-richblack-400">
-                  Learning Content
-                </p>
-
-                <h2 className="mt-1 text-xl font-bold text-richblack-5">
-                  Your Courses
-                </h2>
-              </div>
-
-              <Link
-                to="/dashboard/my-courses"
-                className="group flex items-center gap-1 text-sm font-semibold text-yellow-50 transition-colors hover:text-yellow-100"
-              >
-                View All
-                <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-
-            </div>
-
-            {/* Courses Grid */}
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-
-              {courses.slice(0, 3).map((course) => {
-
-                const studentCount =
-                  course?.studentsEnroled?.length ??
-                  course?.studentsEnrolled?.length ??
-                  0;
-
-                return (
-                  <Link
-                    to={`/courses/${course?._id}`}
-                    key={course?._id}
-                    className="group overflow-hidden rounded-xl border border-richblack-700 bg-richblack-900 transition-all duration-300 hover:-translate-y-1 hover:border-richblack-500"
-                  >
-
-                    {/* Image */}
-                    <div className="aspect-video w-full overflow-hidden bg-richblack-700">
-
-                      <img
-                        src={course?.thumbnail}
-                        alt={course?.courseName || "Course thumbnail"}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-4">
-
-                      <h3 className="line-clamp-2 min-h-[48px] text-base font-semibold leading-6 text-richblack-5">
-                        {course?.courseName || "Untitled Course"}
-                      </h3>
-
-                      <div className="mt-3 flex items-center justify-between gap-3">
-
-                        <div className="flex items-center gap-2 text-xs text-richblack-400">
-                          <FiUsers />
-                          <span>
-                            {studentCount} students
-                          </span>
-                        </div>
-
-                        <p className="text-sm font-bold text-yellow-50">
-                          Rs. {course?.price || 0}
-                        </p>
-
+                  return (
+                    <Link
+                      to={`/courses/${course?._id}`}
+                      key={course?._id}
+                      className="group overflow-hidden rounded-2xl border border-[#51463E] bg-[#29231F] transition-colors duration-200 hover:border-[#F47721]"
+                    >
+                      {/* IMAGE */}
+                      <div className="aspect-video w-full overflow-hidden bg-[#29231F]">
+                        <img
+                          src={course?.thumbnail}
+                          alt={course?.courseName || "Course thumbnail"}
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
                       </div>
 
-                    </div>
+                      {/* CONTENT */}
+                      <div className="p-4">
+                        <h3 className="line-clamp-2 min-h-[48px] text-base font-semibold leading-6 text-[#FFF7F0] transition-colors group-hover:text-[#FF9A52]">
+                          {course?.courseName || "Untitled Course"}
+                        </h3>
 
-                  </Link>
-                );
-              })}
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#51463E] pt-4">
+                          <div className="flex items-center gap-2 text-xs text-[#B9A99C]">
+                            <FiUsers />
+                            <span>{studentCount} students</span>
+                          </div>
 
+                          <p className="text-sm font-bold text-[#FF9A52]">
+                            Rs. {course?.price || 0}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
-
-          </div>
-        </>
-      )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

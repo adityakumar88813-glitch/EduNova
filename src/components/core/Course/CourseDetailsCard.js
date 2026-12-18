@@ -1,3 +1,4 @@
+
 import React from "react";
 import copy from "copy-to-clipboard";
 import { toast } from "react-hot-toast";
@@ -80,29 +81,29 @@ function CourseDetailsCard({
   };
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-richblack-600 bg-richblack-800 shadow-xl">
+    <div className="w-full overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27] shadow-xl">
 
       {/* Course Image */}
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden bg-[#29231F]">
         <img
           src={ThumbnailImage}
           alt={courseName || "Course thumbnail"}
-          className="h-[230px] w-full object-cover transition-all duration-300 hover:scale-105"
+          className="h-[210px] w-full object-cover transition-transform duration-300 hover:scale-105 sm:h-[230px]"
         />
 
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-richblack-900 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#29231F] to-transparent" />
       </div>
 
       {/* Card Content */}
-      <div className="p-5">
+      <div className="p-4 sm:p-5">
 
         {/* Price */}
-        <div className="mb-5">
-          <p className="text-sm text-richblack-300">
+        <div className="mb-6">
+          <p className="text-sm font-medium text-[#B9A99C]">
             Course Price
           </p>
 
-          <p className="mt-1 text-3xl font-bold text-richblack-5">
+          <p className="mt-1 text-3xl font-bold text-[#FFF7F0]">
             Rs. {CurrentPrice}
           </p>
         </div>
@@ -114,28 +115,7 @@ function CourseDetailsCard({
           <button
             type="button"
             onClick={handleBuy}
-            className="
-              group
-              flex
-              w-full
-              items-center
-              justify-center
-              gap-2
-              rounded-lg
-              bg-yellow-50
-              px-6
-              py-4
-              text-base
-              font-bold
-              text-richblack-900
-              shadow-lg
-              transition-all
-              duration-300
-              hover:-translate-y-1
-              hover:bg-yellow-100
-              hover:shadow-lg
-              active:translate-y-0
-            "
+            className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#F47721] px-5 py-3.5 text-base font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E56513] hover:shadow-xl active:translate-y-0"
           >
             <BsLightningChargeFill />
 
@@ -143,7 +123,7 @@ function CourseDetailsCard({
               {isEnrolled ? "Go To Course" : "Buy Now"}
             </span>
 
-            <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
+            <span className="text-lg transition-transform duration-200 group-hover:translate-x-1">
               →
             </span>
           </button>
@@ -153,56 +133,29 @@ function CourseDetailsCard({
             <button
               type="button"
               onClick={handleAddToCart}
-              className="
-                group
-                flex
-                w-full
-                items-center
-                justify-center
-                gap-2
-                rounded-lg
-                border
-                border-richblack-400
-                bg-richblack-700
-                px-6
-                py-4
-                text-base
-                font-semibold
-                text-richblack-5
-                transition-all
-                duration-300
-                hover:-translate-y-1
-                hover:border-yellow-25
-                hover:bg-richblack-600
-                hover:text-yellow-25
-                active:translate-y-0
-              "
+              className="group flex w-full items-center justify-center gap-2 rounded-xl border border-[#F47721] bg-[#29231F] px-5 py-3.5 text-base font-semibold text-[#FFF7F0] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#40362F] hover:text-[#FF9A52] active:translate-y-0"
             >
-              <FaShoppingCart className="transition-transform duration-300 group-hover:scale-110" />
+              <FaShoppingCart className="transition-transform duration-200 group-hover:scale-110" />
 
-              <span>
-                Add to Cart
-              </span>
+              <span>Add to Cart</span>
             </button>
           )}
 
         </div>
 
         {/* Money Back Guarantee */}
-        <div className="mt-5 flex items-center justify-center gap-2 rounded-lg border border-richblack-600 bg-richblack-700 px-4 py-3">
-          <span className="text-lg">
-            🛡️
-          </span>
+        <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-[#51463E] bg-[#29231F] px-3 py-3">
+          <span className="text-lg">🛡️</span>
 
-          <p className="text-sm font-medium text-richblack-100">
+          <p className="text-center text-xs font-medium text-[#E8DCD2] sm:text-sm">
             30-Day Money-Back Guarantee
           </p>
         </div>
 
         {/* Course Includes */}
-        <div className="mt-6 border-t border-richblack-600 pt-6">
+        <div className="mt-6 border-t border-[#51463E] pt-6">
 
-          <h3 className="text-xl font-semibold text-richblack-5">
+          <h3 className="text-lg font-semibold text-[#FFF7F0] sm:text-xl">
             This Course Includes
           </h3>
 
@@ -214,11 +167,11 @@ function CourseDetailsCard({
                   key={index}
                   className="flex items-start gap-3"
                 >
-                  <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-caribbeangreen-500/10">
-                    <BsFillCaretRightFill className="text-xs text-caribbeangreen-100" />
+                  <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#F47721]/10">
+                    <BsFillCaretRightFill className="text-xs text-[#FF9A52]" />
                   </div>
 
-                  <p className="text-sm leading-6 text-richblack-100">
+                  <p className="text-sm leading-6 text-[#D6CCC3]">
                     {item}
                   </p>
                 </div>
@@ -226,31 +179,31 @@ function CourseDetailsCard({
             ) : (
               <>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-caribbeangreen-500/10">
-                    <BsFillCaretRightFill className="text-xs text-caribbeangreen-100" />
+                  <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#F47721]/10">
+                    <BsFillCaretRightFill className="text-xs text-[#FF9A52]" />
                   </div>
 
-                  <p className="text-sm text-richblack-100">
+                  <p className="text-sm text-[#D6CCC3]">
                     Lifetime access to course
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-caribbeangreen-500/10">
-                    <BsFillCaretRightFill className="text-xs text-caribbeangreen-100" />
+                  <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#F47721]/10">
+                    <BsFillCaretRightFill className="text-xs text-[#FF9A52]" />
                   </div>
 
-                  <p className="text-sm text-richblack-100">
+                  <p className="text-sm text-[#D6CCC3]">
                     Learn at your own pace
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-caribbeangreen-500/10">
-                    <BsFillCaretRightFill className="text-xs text-caribbeangreen-100" />
+                  <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#F47721]/10">
+                    <BsFillCaretRightFill className="text-xs text-[#FF9A52]" />
                   </div>
 
-                  <p className="text-sm text-richblack-100">
+                  <p className="text-sm text-[#D6CCC3]">
                     Certificate after completion
                   </p>
                 </div>
@@ -261,27 +214,12 @@ function CourseDetailsCard({
         </div>
 
         {/* Share */}
-        <div className="mt-6 border-t border-richblack-600 pt-5">
+        <div className="mt-6 border-t border-[#51463E] pt-5">
 
           <button
             type="button"
             onClick={handleShare}
-            className="
-              mx-auto
-              flex
-              items-center
-              gap-2
-              rounded-lg
-              px-5
-              py-2
-              text-sm
-              font-semibold
-              text-yellow-25
-              transition-all
-              duration-200
-              hover:bg-richblack-700
-              hover:text-yellow-50
-            "
+            className="mx-auto flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#FF9A52] transition-colors duration-200 hover:bg-[#29231F] hover:text-[#F47721]"
           >
             <FaShareSquare size={16} />
             Share this course

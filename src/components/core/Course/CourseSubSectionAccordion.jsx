@@ -1,18 +1,18 @@
 
-import React, { useEffect, useRef, useState } from "react"
-import { AiOutlineDown } from "react-icons/ai"
+import React from "react"
 import { HiOutlineVideoCamera } from "react-icons/hi"
 
 function CourseSubSectionAccordion({ subSec }) {
   return (
-    <div>
-      <div className="flex justify-between py-2">
-        <div className={`flex items-center gap-2`}>
-          <span>
-            <HiOutlineVideoCamera />
-          </span>
-          <p>{subSec?.title}</p>
-        </div>
+    <div className="rounded-xl px-3 py-3 transition-colors duration-200 hover:bg-[#352D27] sm:px-4">
+      <div className="flex items-center gap-3">
+        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#F47721]/10 text-[#FF9A52]">
+          <HiOutlineVideoCamera size={18} />
+        </span>
+
+        <p className="break-words text-sm font-medium leading-6 text-[#E8DCD2]">
+          {subSec?.title}
+        </p>
       </div>
     </div>
   )

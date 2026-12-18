@@ -118,12 +118,7 @@ router.delete(
 // =================================================
 
 // Create Category
-router.post(
-  "/createCategory",
-  auth,
-  isAdmin,
-  createCategory
-);
+router.post("/createCategory", auth, isInstructor, createCategory);
 
 // Show All Categories
 router.get(

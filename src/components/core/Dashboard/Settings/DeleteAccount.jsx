@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { FiTrash2, FiAlertTriangle, FiX } from "react-icons/fi";
 import { useDispatch, useSelector } from "react-redux";
@@ -24,28 +25,25 @@ export default function DeleteAccount() {
 
   return (
     <>
-      {/* ================= DELETE ACCOUNT CARD ================= */}
-      <div className="my-10 overflow-hidden rounded-2xl border border-pink-700/50 bg-pink-950/40 shadow-lg">
-
-        <div className="flex flex-col gap-6 p-6 md:flex-row md:p-8">
-
+      {/* Delete Account Card */}
+      <div className="my-10 w-full overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27] shadow-lg">
+        <div className="flex flex-col gap-6 p-5 sm:p-6 md:flex-row md:p-8">
           {/* Icon */}
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-pink-700/40">
-            <FiTrash2 className="text-2xl text-pink-200" />
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#51463E] bg-[#29231F]">
+            <FiTrash2 className="text-2xl text-[#F47721]" />
           </div>
 
           {/* Content */}
-          <div className="flex-1">
-
-            <h2 className="text-xl font-semibold text-richblack-5">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-xl font-semibold text-[#FFF7F0]">
               Delete Account
             </h2>
 
-            <p className="mt-2 text-sm font-medium text-pink-200">
+            <p className="mt-2 text-sm font-medium text-[#FF9A52]">
               Are you sure you want to delete your account?
             </p>
 
-            <p className="mt-2 max-w-[650px] text-sm leading-6 text-pink-100/70">
+            <p className="mt-2 max-w-[650px] text-sm leading-6 text-[#B9A99C]">
               This action is permanent and cannot be undone. Your profile,
               courses, and other account-related information may be removed
               permanently.
@@ -55,39 +53,35 @@ export default function DeleteAccount() {
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="mt-5 flex items-center gap-2 rounded-lg bg-pink-700 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-pink-600 active:scale-95"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border border-red-500/30 bg-red-600 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-red-700 active:scale-[0.98] sm:w-fit"
             >
               <FiTrash2 size={17} />
               Delete My Account
             </button>
-
           </div>
         </div>
       </div>
 
-      {/* ================= CONFIRMATION MODAL ================= */}
+      {/* Confirmation Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
-
-          <div className="w-full max-w-[430px] rounded-2xl border border-richblack-600 bg-richblack-800 p-6 shadow-2xl">
-
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm">
+          <div className="w-full max-w-[430px] overflow-hidden rounded-2xl border border-[#51463E] bg-[#352D27] p-5 shadow-2xl sm:p-6">
             {/* Modal Header */}
-            <div className="flex items-start justify-between">
-
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-pink-700/30">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-red-500/30 bg-red-500/10">
                   <FiAlertTriangle
-                    className="text-pink-200"
+                    className="text-red-400"
                     size={22}
                   />
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold text-richblack-5">
+                  <h3 className="text-lg font-semibold text-[#FFF7F0]">
                     Delete Account?
                   </h3>
 
-                  <p className="text-xs text-richblack-400">
+                  <p className="mt-1 text-xs text-[#B9A99C]">
                     This action cannot be undone.
                   </p>
                 </div>
@@ -96,28 +90,26 @@ export default function DeleteAccount() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="rounded-lg p-2 text-richblack-300 transition hover:bg-richblack-700 hover:text-richblack-5"
+                className="shrink-0 rounded-2xl p-2 text-[#B9A99C] transition-colors duration-200 hover:bg-[#51463E] hover:text-[#FFF7F0]"
               >
                 <FiX size={20} />
               </button>
-
             </div>
 
             {/* Warning */}
-            <div className="mt-6 rounded-lg border border-pink-700/40 bg-pink-900/20 p-4">
-              <p className="text-sm leading-6 text-pink-100">
+            <div className="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 p-4">
+              <p className="text-sm leading-6 text-[#E8DCD2]">
                 Deleting your account will permanently remove your account
                 information. You will not be able to recover it later.
               </p>
             </div>
 
             {/* Buttons */}
-            <div className="mt-6 flex gap-3">
-
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="flex-1 rounded-lg bg-richblack-700 px-4 py-3 text-sm font-semibold text-richblack-5 transition hover:bg-richblack-600"
+                className="flex-1 rounded-2xl border border-[#51463E] bg-[#29231F] px-4 py-3 text-sm font-semibold text-[#E8DCD2] transition-colors duration-200 hover:bg-[#51463E]"
               >
                 Cancel
               </button>
@@ -125,14 +117,12 @@ export default function DeleteAccount() {
               <button
                 type="button"
                 onClick={handleDeleteAccount}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-pink-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-pink-600 active:scale-95"
+                className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-red-700 active:scale-[0.98]"
               >
                 <FiTrash2 size={17} />
                 Delete
               </button>
-
             </div>
-
           </div>
         </div>
       )}
